@@ -1,0 +1,20 @@
+{
+  "etag": "00000000-0000-0000-0000-000000000006",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example",
+  "location": "eastus",
+  "name": "ipg-example",
+  "properties": {
+    "firewallPolicies": [
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example"
+      }
+    ],
+    "firewalls": [],
+    "ipAddresses": [
+      "203.0.113.200"
+    ],
+    "provisioningState": "Updating"
+  },
+  "tags": {},
+  "type": "Microsoft.Network/IpGroups"
+}

@@ -1,0 +1,622 @@
+{
+  "name": "azure-firewall-v2",
+  "label": "Azure Firewall v2",
+  "description": "Azure Firewall connector v2 for FortiSOAR. Manages firewalls, firewall policies, rule collection groups and IP groups through Azure Resource Manager, with typed inputs and outputs, a generic ARM call and a use-case playbook that blocks an attacker IP at the firewall and rolls it back.",
+  "publisher": "Fortinet",
+  "cs_approved": false,
+  "cs_compatible": false,
+  "version": "3.0.1",
+  "category": "Firewall and Network Protection",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Server URL",
+        "name": "resource",
+        "type": "text",
+        "description": "Azure Resource Manager host. Leave as the default for public Azure.",
+        "tooltip": "Azure Resource Manager host. Leave as the default for public Azure.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "value": "https://management.azure.com"
+      },
+      {
+        "title": "Tenant ID",
+        "name": "tenant_id",
+        "type": "text",
+        "description": "Directory (tenant) ID of the Entra ID tenant that holds the subscription.",
+        "tooltip": "Directory (tenant) ID of the Entra ID tenant that holds the subscription.",
+        "required": true,
+        "editable": true,
+        "visible": true
+      },
+      {
+        "title": "Client ID",
+        "name": "client_id",
+        "type": "text",
+        "description": "Application (client) ID of the Entra ID app registration that calls ARM.",
+        "tooltip": "Application (client) ID of the Entra ID app registration that calls ARM.",
+        "required": true,
+        "editable": true,
+        "visible": true
+      },
+      {
+        "title": "Client Secret",
+        "name": "client_secret",
+        "type": "password",
+        "description": "Client secret of the app registration.",
+        "tooltip": "Client secret of the app registration.",
+        "required": true,
+        "editable": true,
+        "visible": true
+      },
+      {
+        "title": "Subscription ID",
+        "name": "subscription_id",
+        "type": "text",
+        "description": "Azure subscription that holds the firewall resources.",
+        "tooltip": "Azure subscription that holds the firewall resources.",
+        "required": true,
+        "editable": true,
+        "visible": true
+      },
+      {
+        "title": "Resource Group Name",
+        "name": "resource_group_name",
+        "type": "text",
+        "description": "Resource group that holds the firewalls, policies and IP groups the operations act on.",
+        "tooltip": "Resource group that holds the firewalls, policies and IP groups the operations act on.",
+        "required": true,
+        "editable": true,
+        "visible": true
+      },
+      {
+        "title": "API Version",
+        "name": "api_version",
+        "type": "text",
+        "description": "Microsoft.Network API version used for ARM calls.",
+        "tooltip": "Microsoft.Network API version used for ARM calls.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "value": "2024-05-01"
+      },
+      {
+        "title": "Entra ID Authority Host",
+        "name": "authority_host",
+        "type": "text",
+        "description": "Login authority. Leave empty for public Azure (login.microsoftonline.com).",
+        "tooltip": "Login authority. Leave empty for public Azure (login.microsoftonline.com).",
+        "required": false,
+        "editable": true,
+        "visible": true
+      },
+      {
+        "title": "Verify SSL",
+        "name": "verify_ssl",
+        "type": "checkbox",
+        "description": "Verify TLS certificates when calling Entra ID and ARM.",
+        "tooltip": "Verify TLS certificates when calling Entra ID and ARM.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": true
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "get_firewall",
+      "title": "Get Firewall",
+      "description": "Retrieves an Azure Firewall in the configured resource group by name.",
+      "category": "investigation",
+      "annotation": "get_firewall",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Name",
+          "name": "firewall_name",
+          "type": "text",
+          "tooltip": "Name of the Azure Firewall.",
+          "description": "Name of the Azure Firewall.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_firewall",
+      "title": "Delete Firewall",
+      "description": "Deletes an Azure Firewall in the configured resource group. The firewall stops billing once deleted.",
+      "category": "remediation",
+      "annotation": "delete_firewall",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Name",
+          "name": "firewall_name",
+          "type": "text",
+          "tooltip": "Name of the Azure Firewall to delete.",
+          "description": "Name of the Azure Firewall to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "update_firewall_tags",
+      "title": "Update Firewall Tags",
+      "description": "Merges tags into an Azure Firewall. Existing tags with other keys are kept.",
+      "category": "generic",
+      "annotation": "update_firewall_tags",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Name",
+          "name": "firewall_name",
+          "type": "text",
+          "tooltip": "Name of the Azure Firewall.",
+          "description": "Name of the Azure Firewall.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Tags",
+          "name": "tags",
+          "type": "json",
+          "tooltip": "Tags to merge, as a JSON object of string values.",
+          "description": "Tags to merge, as a JSON object of string values.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "value": {
+            "tag1": "value1"
+          }
+        }
+      ]
+    },
+    {
+      "operation": "list_learned_prefixes",
+      "title": "List Learned Prefixes",
+      "description": "Lists the IP prefixes an Azure Firewall learned for forced tunnelling (learnedIPPrefixes). Empty when forced tunnelling is not configured.",
+      "category": "investigation",
+      "annotation": "list_learned_prefixes",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Name",
+          "name": "firewall_name",
+          "type": "text",
+          "tooltip": "Name of the Azure Firewall.",
+          "description": "Name of the Azure Firewall.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_firewalls_list",
+      "title": "Get Firewalls List",
+      "description": "Lists Azure Firewalls in the resource group or the whole subscription.",
+      "category": "investigation",
+      "annotation": "get_firewalls_list",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Scope",
+          "name": "fetch_using",
+          "type": "select",
+          "tooltip": "Resource Group or Subscription scope.",
+          "description": "Resource Group or Subscription scope.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "Subscription",
+            "Resource Group"
+          ],
+          "value": "Resource Group"
+        }
+      ]
+    },
+    {
+      "operation": "get_firewall_policy",
+      "title": "Get Firewall Policy",
+      "description": "Retrieves a firewall policy by name.",
+      "category": "investigation",
+      "annotation": "get_firewall_policy",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Policy Name",
+          "name": "firewall_policy_name",
+          "type": "text",
+          "tooltip": "Name of the firewall policy.",
+          "description": "Name of the firewall policy.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_firewall_policy",
+      "title": "Delete Firewall Policy",
+      "description": "Deletes a firewall policy. The policy must not be attached to a firewall.",
+      "category": "remediation",
+      "annotation": "delete_firewall_policy",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Policy Name",
+          "name": "firewall_policy_name",
+          "type": "text",
+          "tooltip": "Name of the firewall policy to delete.",
+          "description": "Name of the firewall policy to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "update_firewall_policy_tags",
+      "title": "Update Firewall Policy Tags",
+      "description": "Merges tags into a firewall policy. Existing tags with other keys are kept.",
+      "category": "generic",
+      "annotation": "update_firewall_policy_tags",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Policy Name",
+          "name": "firewall_policy_name",
+          "type": "text",
+          "tooltip": "Name of the firewall policy.",
+          "description": "Name of the firewall policy.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Tags",
+          "name": "tags",
+          "type": "json",
+          "tooltip": "Tags to merge, as a JSON object of string values.",
+          "description": "Tags to merge, as a JSON object of string values.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "value": {
+            "tag1": "value1"
+          }
+        }
+      ]
+    },
+    {
+      "operation": "get_firewall_policies",
+      "title": "Get Firewall Policies List",
+      "description": "Lists firewall policies in the resource group or the whole subscription.",
+      "category": "investigation",
+      "annotation": "get_firewall_policies",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Scope",
+          "name": "fetch_using",
+          "type": "select",
+          "tooltip": "Resource Group or Subscription scope.",
+          "description": "Resource Group or Subscription scope.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "Subscription",
+            "Resource Group"
+          ],
+          "value": "Resource Group"
+        }
+      ]
+    },
+    {
+      "operation": "get_firewall_policy_rule_collection",
+      "title": "Get Firewall Policy Rule Collection Group",
+      "description": "Retrieves one rule collection group of a firewall policy.",
+      "category": "investigation",
+      "annotation": "get_firewall_policy_rule_collection",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Policy Name",
+          "name": "firewall_policy_name",
+          "type": "text",
+          "tooltip": "Name of the firewall policy.",
+          "description": "Name of the firewall policy.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Rule Collection Group Name",
+          "name": "rule_collection_group_name",
+          "type": "text",
+          "tooltip": "Name of the rule collection group.",
+          "description": "Name of the rule collection group.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_firewall_policy_rule_collection",
+      "title": "Delete Firewall Policy Rule Collection Group",
+      "description": "Deletes one rule collection group of a firewall policy.",
+      "category": "remediation",
+      "annotation": "delete_firewall_policy_rule_collection",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Policy Name",
+          "name": "firewall_policy_name",
+          "type": "text",
+          "tooltip": "Name of the firewall policy.",
+          "description": "Name of the firewall policy.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Rule Collection Group Name",
+          "name": "rule_collection_group_name",
+          "type": "text",
+          "tooltip": "Name of the rule collection group to delete.",
+          "description": "Name of the rule collection group to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_firewall_policy_rule_collection_groups",
+      "title": "Get Firewall Policy Rule Collection Groups List",
+      "description": "Lists the rule collection groups of a firewall policy.",
+      "category": "investigation",
+      "annotation": "get_firewall_policy_rule_collection_groups",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Firewall Policy Name",
+          "name": "firewall_policy_name",
+          "type": "text",
+          "tooltip": "Name of the firewall policy.",
+          "description": "Name of the firewall policy.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_ip_group",
+      "title": "Get Firewall IP Group",
+      "description": "Retrieves a firewall IP group by name.",
+      "category": "investigation",
+      "annotation": "get_ip_group",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IP Group Name",
+          "name": "ip_group_name",
+          "type": "text",
+          "tooltip": "Name of the IP group.",
+          "description": "Name of the IP group.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "delete_ip_group",
+      "title": "Delete Firewall IP Group",
+      "description": "Deletes a firewall IP group.",
+      "category": "remediation",
+      "annotation": "delete_ip_group",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IP Group Name",
+          "name": "ip_group_name",
+          "type": "text",
+          "tooltip": "Name of the IP group to delete.",
+          "description": "Name of the IP group to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "get_all_ip_group",
+      "title": "Get IP Groups List",
+      "description": "Lists IP groups in the resource group or the whole subscription.",
+      "category": "investigation",
+      "annotation": "get_all_ip_group",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Scope",
+          "name": "fetch_using",
+          "type": "select",
+          "tooltip": "Resource Group or Subscription scope.",
+          "description": "Resource Group or Subscription scope.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "Subscription",
+            "Resource Group"
+          ],
+          "value": "Resource Group"
+        }
+      ]
+    },
+    {
+      "operation": "get_service_tag",
+      "title": "Get Service Tag",
+      "description": "Lists the Azure service tags (address prefixes) for a region.",
+      "category": "investigation",
+      "annotation": "get_service_tag",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Location",
+          "name": "location",
+          "type": "text",
+          "tooltip": "Azure region name, for example eastus.",
+          "description": "Azure region name, for example eastus.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "operation": "block_ip",
+      "title": "Block IP",
+      "description": "Adds IP addresses or CIDR ranges to a firewall IP group that a policy rule blocks. Addresses already in the group are reported, not added again.",
+      "category": "remediation",
+      "annotation": "block_ip",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IP Group Name",
+          "name": "ip_group_name",
+          "type": "text",
+          "tooltip": "Name of the IP group the policy blocks.",
+          "description": "Name of the IP group the policy blocks.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "IP Addresses",
+          "name": "ips",
+          "type": "text",
+          "tooltip": "Comma-separated IPv4/IPv6 addresses or CIDR ranges.",
+          "description": "Comma-separated IPv4/IPv6 addresses or CIDR ranges.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "Placeholder": "203.0.113.10, 203.0.113.0/24"
+        }
+      ]
+    },
+    {
+      "operation": "unblock_ip",
+      "title": "Unblock IP",
+      "description": "Removes IP addresses or CIDR ranges from a firewall IP group. Addresses not in the group are reported, not an error.",
+      "category": "remediation",
+      "annotation": "unblock_ip",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "IP Group Name",
+          "name": "ip_group_name",
+          "type": "text",
+          "tooltip": "Name of the IP group the policy blocks.",
+          "description": "Name of the IP group the policy blocks.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "IP Addresses",
+          "name": "ips",
+          "type": "text",
+          "tooltip": "Comma-separated IPv4/IPv6 addresses or CIDR ranges.",
+          "description": "Comma-separated IPv4/IPv6 addresses or CIDR ranges.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "Placeholder": "203.0.113.10, 203.0.113.0/24"
+        }
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute API Request",
+      "description": "Calls any Azure Resource Manager path with the connector's own credentials. Use for operations this connector does not wrap. Endpoint is a path such as /subscriptions/.../providers/Microsoft.Network/...",
+      "category": "generic",
+      "annotation": "execute_api_request",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Method",
+          "name": "method",
+          "type": "select",
+          "tooltip": "HTTP method.",
+          "description": "HTTP method.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "GET",
+            "PUT",
+            "PATCH",
+            "POST",
+            "DELETE"
+          ],
+          "value": "GET"
+        },
+        {
+          "title": "Endpoint",
+          "name": "endpoint",
+          "type": "text",
+          "tooltip": "ARM path starting with /subscriptions/ or /providers/.",
+          "description": "ARM path starting with /subscriptions/ or /providers/.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Query Parameters",
+          "name": "params",
+          "type": "json",
+          "tooltip": "Extra query parameters as a JSON object.",
+          "description": "Extra query parameters as a JSON object.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Request Body",
+          "name": "body",
+          "type": "json",
+          "tooltip": "JSON body (object or JSON string) for PUT, PATCH or POST.",
+          "description": "JSON body (object or JSON string) for PUT, PATCH or POST.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "API Version",
+          "name": "api_version",
+          "type": "text",
+          "tooltip": "Overrides the connector API version for this call.",
+          "description": "Overrides the connector API version for this call.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

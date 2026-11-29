@@ -1,0 +1,38 @@
+{
+  "added": [
+    "203.0.113.210",
+    "203.0.113.0/24"
+  ],
+  "already_present": [],
+  "changed": true,
+  "ip_addresses": [
+    "203.0.113.200",
+    "203.0.113.210",
+    "203.0.113.0/24"
+  ],
+  "ip_group": {
+    "etag": "00000000-0000-0000-0000-000000000007",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example",
+    "location": "eastus",
+    "name": "ipg-example",
+    "properties": {
+      "firewallPolicies": [
+        {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example"
+        }
+      ],
+      "firewalls": [],
+      "ipAddresses": [
+        "203.0.113.200",
+        "203.0.113.210",
+        "203.0.113.0/24"
+      ],
+      "provisioningState": "Updating"
+    },
+    "tags": {},
+    "type": "Microsoft.Network/IpGroups"
+  },
+  "ip_group_name": "ipg-example",
+  "not_present": [],
+  "removed": []
+}

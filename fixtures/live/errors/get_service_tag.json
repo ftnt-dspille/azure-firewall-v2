@@ -1,0 +1,5 @@
+{
+  "error": "400: \"{\\\"error\\\":{\\\"code\\\":\\\"NoRegisteredProviderFound\\\",\\\"message\\\":\\\"No registered resource provider found for location 'nowhere' and API version '2024-05-01' for type 'locations/serviceTags'. The supported api-versions are '2019-02-01, 2019-04-01, 2019-06-01, 2019-07-01, 2019-08-01, 2019-09-01, 2019-1",
+  "source": "live",
+  "status": 400
+}

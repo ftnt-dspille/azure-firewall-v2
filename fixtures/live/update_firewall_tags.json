@@ -1,0 +1,60 @@
+{
+  "etag": "W/\"00000000-0000-0000-0000-000000000003\"",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/azureFirewalls/afw-example",
+  "location": "eastus",
+  "name": "afw-example",
+  "properties": {
+    "additionalProperties": {},
+    "applicationRuleCollections": [],
+    "firewallPolicy": {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example"
+    },
+    "ipConfigurations": [
+      {
+        "etag": "W/\"00000000-0000-0000-0000-000000000003\"",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/azureFirewalls/afw-example/azureFirewallIpConfigurations/fw-ipconfig",
+        "name": "fw-ipconfig",
+        "properties": {
+          "privateIPAddress": "203.0.113.100",
+          "privateIPAllocationMethod": "Dynamic",
+          "provisioningState": "Succeeded",
+          "publicIPAddress": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/publicIPAddresses/pip-example"
+          },
+          "subnet": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/AzureFirewallSubnet"
+          }
+        },
+        "type": "Microsoft.Network/azureFirewalls/azureFirewallIpConfigurations"
+      }
+    ],
+    "managementIpConfiguration": {
+      "etag": "W/\"00000000-0000-0000-0000-000000000003\"",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/azureFirewalls/afw-example/azureFirewallIpConfigurations/mgmt-ipconfig",
+      "name": "mgmt-ipconfig",
+      "properties": {
+        "privateIPAllocationMethod": "Dynamic",
+        "provisioningState": "Succeeded",
+        "publicIPAddress": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/publicIPAddresses/pip-example-mgmt"
+        },
+        "subnet": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/virtualNetworks/vnet-example/subnets/AzureFirewallManagementSubnet"
+        }
+      },
+      "type": "Microsoft.Network/azureFirewalls/azureFirewallIpConfigurations"
+    },
+    "natRuleCollections": [],
+    "networkRuleCollections": [],
+    "provisioningState": "Succeeded",
+    "sku": {
+      "name": "AZFW_VNet",
+      "tier": "Basic"
+    },
+    "threatIntelMode": "Alert"
+  },
+  "tags": {
+    "lab-role": "soar-test"
+  },
+  "type": "Microsoft.Network/azureFirewalls"
+}

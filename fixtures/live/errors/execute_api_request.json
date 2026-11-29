@@ -1,0 +1,5 @@
+{
+  "error": "400: InvalidRequestContent: The request content was invalid and could not be deserialized: 'Error converting value \"not-an-object\" to type 'System.Collections.Generic.Dictionary`2[System.String,Newtonsoft.Json.Linq.JToken]'. Path 'properties', line 1, position 29.'.",
+  "source": "live",
+  "status": 400
+}

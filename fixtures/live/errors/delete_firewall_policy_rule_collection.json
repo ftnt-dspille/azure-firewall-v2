@@ -1,0 +1,5 @@
+{
+  "error": "400: Invalid resource name rcg%20bad%20name!.",
+  "source": "live",
+  "status": 400
+}

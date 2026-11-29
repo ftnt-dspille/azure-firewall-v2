@@ -1,0 +1,5 @@
+{
+  "error": "404: ResourceNotFound: Resource '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example/ruleCollectionGroups/rcg-does-not-exist' was not found.",
+  "source": "live",
+  "status": 404
+}

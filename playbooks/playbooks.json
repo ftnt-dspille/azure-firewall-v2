@@ -1,0 +1,1077 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Azure",
+    "Microsoft",
+    "azure-firewall-v2"
+  ],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Azure Firewall v2 - 3.0.0",
+      "description": "Use-case playbooks for the \"Azure Firewall v2\" connector: block an attacker IP at the firewall (and verify it), roll the block back, and inspect a firewall. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
+      "visible": true,
+      "image": null,
+      "uuid": "872b83ca-9b28-5752-81e0-c917657bfdad",
+      "recordTags": [
+        "azure-firewall-v2",
+        "Microsoft",
+        "Azure"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "Block Attacker IP at Azure Firewall",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Adds an attacker IP address or CIDR range to a firewall IP group, then reads the group back to confirm it is there. Outcome blocked when the address was added, already_blocked when it was already in the group, block_failed when the connector refused the request (invalid address or unknown IP group), and verify_failed when the read-back does not show the address.\nInputs: ip_address (IPv4/IPv6 address or CIDR), ip_group_name (default ipg-example). Outputs: outcome.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "ip_address",
+            "ip_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795970871,
+          "collection": "/api/3/workflow_collections/872b83ca-9b28-5752-81e0-c917657bfdad",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/9aa76917-a49a-5993-ae6a-a5d74ce766e6",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "ip_address",
+                    "type": "string",
+                    "label": "IP Address or CIDR"
+                  },
+                  {
+                    "name": "ip_group_name",
+                    "type": "string",
+                    "label": "IP Group Name"
+                  }
+                ],
+                "title": "Block Attacker IP at Azure Firewall",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "bb37d8a4-8690-5623-bda3-6ee28fb3ae5d",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "ip_address": "{{vars.request.data[\"ip_address\"]}}",
+                      "ip_group_name": "{{vars.request.data[\"ip_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "9aa76917-a49a-5993-ae6a-a5d74ce766e6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "ip": "{{ vars.input.params.ip_address | default('', true) | trim }}",
+                "group": "{{ vars.input.params.ip_group_name | default('ipg-example', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ce16ae7d-8812-5a1b-9b5a-6fee4df0952f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Block IP",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "block_ip",
+                "config": "",
+                "params": {
+                  "ip_group_name": "{{ vars.group }}",
+                  "ips": "{{ vars.ip }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"ip_group_name\": \"ipg-example\",\n    \"changed\": true,\n    \"added\": [\n      \"203.0.113.210\"\n    ],\n    \"already_present\": [],\n    \"removed\": [],\n    \"not_present\": [],\n    \"ip_addresses\": [\n      \"203.0.113.200\",\n      \"203.0.113.210\"\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"block_ip\"\n}",
+                "version": "3.0.1",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Block IP",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d804f13a-c1d2-5df8-9397-da46e77a577a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Block Outcome",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Newly blocked",
+                    "condition": "{{ vars.steps.Block_IP.data.changed | default(false, true) | string | lower == 'true' }}",
+                    "step_iri": "/api/3/workflow_steps/51d837e7-2466-58f8-8719-1bf883d4dce2",
+                    "step_name": "Mark Blocked"
+                  },
+                  {
+                    "option": "Already blocked",
+                    "condition": "{{ (vars.steps.Block_IP.data.already_present | default([], true) | length) > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/42bb3a08-3f25-57c7-877b-934ef4a07663",
+                    "step_name": "Mark Already Blocked"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/b0ab5133-474a-531f-8ab7-8882f56ab1f1",
+                    "step_name": "Mark Block Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "738fe116-d873-5d42-8fdc-393883d4258e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Blocked",
+              "description": null,
+              "arguments": {
+                "path": "blocked"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "51d837e7-2466-58f8-8719-1bf883d4dce2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Already Blocked",
+              "description": null,
+              "arguments": {
+                "path": "already_blocked"
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "42bb3a08-3f25-57c7-877b-934ef4a07663"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Block Failed",
+              "description": null,
+              "arguments": {
+                "outcome": "block_failed"
+              },
+              "status": null,
+              "top": "640",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "b0ab5133-474a-531f-8ab7-8882f56ab1f1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Group",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_ip_group",
+                "config": "",
+                "params": {
+                  "ip_group_name": "{{ vars.group }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/example/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example\",\n    \"name\": \"ipg-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"ipAddresses\": [\n        \"203.0.113.200\",\n        \"203.0.113.210\"\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_ip_group\"\n}",
+                "version": "3.0.1",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall IP Group",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3183baae-6609-511e-84b8-8d192e245a8e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verified",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Address is in the group",
+                    "condition": "{{ vars.ip in (vars.steps.Verify_Group.data.properties.ipAddresses | default([], true)) }}",
+                    "step_iri": "/api/3/workflow_steps/31b59e52-7bb7-5953-8b42-c19a87c8a3f5",
+                    "step_name": "Set Outcome"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/33b39284-c4b7-543c-848f-3b1c90d980c6",
+                    "step_name": "Mark Verify Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "f337d97b-a517-5162-b8d9-0f7c2b4101f7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Outcome",
+              "description": null,
+              "arguments": {
+                "outcome": "{{ vars.path }}"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "31b59e52-7bb7-5953-8b42-c19a87c8a3f5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Verify Failed",
+              "description": null,
+              "arguments": {
+                "outcome": "verify_failed"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "33b39284-c4b7-543c-848f-3b1c90d980c6"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/ce16ae7d-8812-5a1b-9b5a-6fee4df0952f",
+              "sourceStep": "/api/3/workflow_steps/9aa76917-a49a-5993-ae6a-a5d74ce766e6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "29b0008f-1007-5f4c-a55e-2f1e6268135e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> Block IP",
+              "targetStep": "/api/3/workflow_steps/d804f13a-c1d2-5df8-9397-da46e77a577a",
+              "sourceStep": "/api/3/workflow_steps/ce16ae7d-8812-5a1b-9b5a-6fee4df0952f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c070e4a0-3461-524d-88bd-8090fa075f2a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block IP -> Block Outcome",
+              "targetStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "sourceStep": "/api/3/workflow_steps/d804f13a-c1d2-5df8-9397-da46e77a577a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d2a0423a-ba03-594d-ac49-9ecf34fdc937"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block Outcome -> Mark Blocked",
+              "targetStep": "/api/3/workflow_steps/51d837e7-2466-58f8-8719-1bf883d4dce2",
+              "sourceStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "label": "Newly blocked",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9d06276e-c0d4-5eea-abe6-864e7e00ce50"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block Outcome -> Mark Already Blocked",
+              "targetStep": "/api/3/workflow_steps/42bb3a08-3f25-57c7-877b-934ef4a07663",
+              "sourceStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "label": "Already blocked",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f3d10dd3-b1e5-5338-8774-241ee5593ee2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Block Outcome -> Mark Block Failed",
+              "targetStep": "/api/3/workflow_steps/b0ab5133-474a-531f-8ab7-8882f56ab1f1",
+              "sourceStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "67b389a0-69e9-5e2a-8855-a341693c43c6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Blocked -> Verify Group",
+              "targetStep": "/api/3/workflow_steps/3183baae-6609-511e-84b8-8d192e245a8e",
+              "sourceStep": "/api/3/workflow_steps/51d837e7-2466-58f8-8719-1bf883d4dce2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3f5ed385-df24-5a44-b450-f087ae33fb3d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Already Blocked -> Verify Group",
+              "targetStep": "/api/3/workflow_steps/3183baae-6609-511e-84b8-8d192e245a8e",
+              "sourceStep": "/api/3/workflow_steps/42bb3a08-3f25-57c7-877b-934ef4a07663",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c7499481-176d-502f-99df-f6018867c9bc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Group -> Verified",
+              "targetStep": "/api/3/workflow_steps/f337d97b-a517-5162-b8d9-0f7c2b4101f7",
+              "sourceStep": "/api/3/workflow_steps/3183baae-6609-511e-84b8-8d192e245a8e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "563714c2-7a72-5fd9-884c-bc085b42c4b8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verified -> Set Outcome",
+              "targetStep": "/api/3/workflow_steps/31b59e52-7bb7-5953-8b42-c19a87c8a3f5",
+              "sourceStep": "/api/3/workflow_steps/f337d97b-a517-5162-b8d9-0f7c2b4101f7",
+              "label": "Address is in the group",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "27521828-f240-5e13-8348-785a63ab765b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verified -> Mark Verify Failed",
+              "targetStep": "/api/3/workflow_steps/33b39284-c4b7-543c-848f-3b1c90d980c6",
+              "sourceStep": "/api/3/workflow_steps/f337d97b-a517-5162-b8d9-0f7c2b4101f7",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3732d2d8-fee5-5fc4-9435-4c4b4a914ba5"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "8ae298fc-ee14-5387-a8cd-87431bffb3be",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Roll Back Attacker IP Block",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Removes an IP address or CIDR range from a firewall IP group and reads the group back. Outcome unblocked when the address was removed, already_clear when it was not in the group, unblock_failed when the connector refused the request, and verify_failed when the read-back still shows the address.\nInputs: ip_address, ip_group_name (default ipg-example). Outputs: outcome.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "ip_address",
+            "ip_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795970871,
+          "collection": "/api/3/workflow_collections/872b83ca-9b28-5752-81e0-c917657bfdad",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/884997bd-acfe-51b5-9084-6388f9479c08",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "ip_address",
+                    "type": "string",
+                    "label": "IP Address or CIDR"
+                  },
+                  {
+                    "name": "ip_group_name",
+                    "type": "string",
+                    "label": "IP Group Name"
+                  }
+                ],
+                "title": "Roll Back Attacker IP Block",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "60ea8f48-fd1a-53be-8de4-10eb41651cdb",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "ip_address": "{{vars.request.data[\"ip_address\"]}}",
+                      "ip_group_name": "{{vars.request.data[\"ip_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "884997bd-acfe-51b5-9084-6388f9479c08"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "ip": "{{ vars.input.params.ip_address | default('', true) | trim }}",
+                "group": "{{ vars.input.params.ip_group_name | default('ipg-example', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "43e797c4-8698-5e28-b459-a537f6c484d6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Unblock IP",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "unblock_ip",
+                "config": "",
+                "params": {
+                  "ip_group_name": "{{ vars.group }}",
+                  "ips": "{{ vars.ip }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"ip_group_name\": \"ipg-example\",\n    \"changed\": true,\n    \"added\": [],\n    \"already_present\": [],\n    \"removed\": [\n      \"203.0.113.210\"\n    ],\n    \"not_present\": [],\n    \"ip_addresses\": [\n      \"203.0.113.200\"\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"unblock_ip\"\n}",
+                "version": "3.0.1",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Unblock IP",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7e44def5-485f-5872-99ab-4227922efb4f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Unblock Outcome",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Removed",
+                    "condition": "{{ vars.steps.Unblock_IP.data.changed | default(false, true) | string | lower == 'true' }}",
+                    "step_iri": "/api/3/workflow_steps/fa0cdc33-d959-5140-a210-ab2e2da739c6",
+                    "step_name": "Mark Unblocked"
+                  },
+                  {
+                    "option": "Already clear",
+                    "condition": "{{ (vars.steps.Unblock_IP.data.not_present | default([], true) | length) > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/579b71ec-b699-5c84-9fd3-d9122f359b56",
+                    "step_name": "Mark Already Clear"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/5a624ec2-b0cd-5653-ba94-356dbd97fd2d",
+                    "step_name": "Mark Unblock Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "dee4d001-7d52-53c1-842b-330387a13e90"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Unblocked",
+              "description": null,
+              "arguments": {
+                "path": "unblocked"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fa0cdc33-d959-5140-a210-ab2e2da739c6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Already Clear",
+              "description": null,
+              "arguments": {
+                "path": "already_clear"
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "579b71ec-b699-5c84-9fd3-d9122f359b56"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Unblock Failed",
+              "description": null,
+              "arguments": {
+                "outcome": "unblock_failed"
+              },
+              "status": null,
+              "top": "640",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5a624ec2-b0cd-5653-ba94-356dbd97fd2d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verify Group",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_ip_group",
+                "config": "",
+                "params": {
+                  "ip_group_name": "{{ vars.group }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"name\": \"ipg-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"ipAddresses\": [\n        \"203.0.113.200\"\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_ip_group\"\n}",
+                "version": "3.0.1",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall IP Group",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "af44228f-46f0-5a44-86c6-a8d15759dc62"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Verified",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Address is gone from the group",
+                    "condition": "{{ vars.ip not in (vars.steps.Verify_Group.data.properties.ipAddresses | default([], true)) }}",
+                    "step_iri": "/api/3/workflow_steps/4904746d-1ee3-5c50-84c9-cee1ff33a245",
+                    "step_name": "Set Outcome"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/8be0a04d-e992-5992-84a3-36efa4915c5e",
+                    "step_name": "Mark Verify Failed"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "fbc24c3c-6b92-5342-87b8-fe4432ad1ccb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Outcome",
+              "description": null,
+              "arguments": {
+                "outcome": "{{ vars.path }}"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4904746d-1ee3-5c50-84c9-cee1ff33a245"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Verify Failed",
+              "description": null,
+              "arguments": {
+                "outcome": "verify_failed"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "8be0a04d-e992-5992-84a3-36efa4915c5e"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/43e797c4-8698-5e28-b459-a537f6c484d6",
+              "sourceStep": "/api/3/workflow_steps/884997bd-acfe-51b5-9084-6388f9479c08",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "aef74161-fc18-5e2c-a2e4-9e51addf0759"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> Unblock IP",
+              "targetStep": "/api/3/workflow_steps/7e44def5-485f-5872-99ab-4227922efb4f",
+              "sourceStep": "/api/3/workflow_steps/43e797c4-8698-5e28-b459-a537f6c484d6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c8a587de-abbc-54f8-8061-3f0b01489789"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Unblock IP -> Unblock Outcome",
+              "targetStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "sourceStep": "/api/3/workflow_steps/7e44def5-485f-5872-99ab-4227922efb4f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "79b10f6f-49d2-551a-a6ef-67ea335f313e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Unblock Outcome -> Mark Unblocked",
+              "targetStep": "/api/3/workflow_steps/fa0cdc33-d959-5140-a210-ab2e2da739c6",
+              "sourceStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "label": "Removed",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d94e3e9c-1fe2-5c9a-9e6c-4f6b69b30c99"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Unblock Outcome -> Mark Already Clear",
+              "targetStep": "/api/3/workflow_steps/579b71ec-b699-5c84-9fd3-d9122f359b56",
+              "sourceStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "label": "Already clear",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "090cd398-50c2-538a-8106-5f53565d0442"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Unblock Outcome -> Mark Unblock Failed",
+              "targetStep": "/api/3/workflow_steps/5a624ec2-b0cd-5653-ba94-356dbd97fd2d",
+              "sourceStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c7885f00-bb54-5a7f-a253-b1cbf6f57bd0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Unblocked -> Verify Group",
+              "targetStep": "/api/3/workflow_steps/af44228f-46f0-5a44-86c6-a8d15759dc62",
+              "sourceStep": "/api/3/workflow_steps/fa0cdc33-d959-5140-a210-ab2e2da739c6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "85d79a1c-329d-5041-9065-76103a6e99d9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Already Clear -> Verify Group",
+              "targetStep": "/api/3/workflow_steps/af44228f-46f0-5a44-86c6-a8d15759dc62",
+              "sourceStep": "/api/3/workflow_steps/579b71ec-b699-5c84-9fd3-d9122f359b56",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "af47a3b8-76a2-54c8-969b-c8c84722a610"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verify Group -> Verified",
+              "targetStep": "/api/3/workflow_steps/fbc24c3c-6b92-5342-87b8-fe4432ad1ccb",
+              "sourceStep": "/api/3/workflow_steps/af44228f-46f0-5a44-86c6-a8d15759dc62",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "113072c7-f33c-5a53-84a2-e0806561162d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verified -> Set Outcome",
+              "targetStep": "/api/3/workflow_steps/4904746d-1ee3-5c50-84c9-cee1ff33a245",
+              "sourceStep": "/api/3/workflow_steps/fbc24c3c-6b92-5342-87b8-fe4432ad1ccb",
+              "label": "Address is gone from the group",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "df78e739-fbf1-5f29-bdb1-3a2207a86a33"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Verified -> Mark Verify Failed",
+              "targetStep": "/api/3/workflow_steps/8be0a04d-e992-5992-84a3-36efa4915c5e",
+              "sourceStep": "/api/3/workflow_steps/fbc24c3c-6b92-5342-87b8-fe4432ad1ccb",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c6062a91-8d16-5ea4-b7df-77b8d91612c5"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "ae4a3526-c489-526c-880b-1f31db2a82a3",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Inspect Azure Firewall",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Reads one Azure Firewall and reports whether it is provisioned and ready. Outcome healthy when the provisioning state is Succeeded, not_ready for any other state, and not_found when the connector cannot read the firewall (missing name, or deleted).\nInputs: firewall_name. Outputs: outcome.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795970871,
+          "collection": "/api/3/workflow_collections/872b83ca-9b28-5752-81e0-c917657bfdad",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6df70c3e-bcc2-55d3-a826-0fb5e6811197",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_name",
+                    "type": "string",
+                    "label": "Firewall Name"
+                  }
+                ],
+                "title": "Inspect Azure Firewall",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "0e04e6b7-c92f-5135-ae70-f9fecb20fdbb",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_name": "{{vars.request.data[\"firewall_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6df70c3e-bcc2-55d3-a826-0fb5e6811197"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "firewall": "{{ vars.input.params.firewall_name | default('afw-example', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "f5802fb4-8320-52c3-8e4e-7ac578e5bc9e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Firewall",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_firewall",
+                "config": "",
+                "params": {
+                  "firewall_name": "{{ vars.firewall }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"name\": \"afw-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"provisioningState\": \"Succeeded\"\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_firewall\"\n}",
+                "version": "3.0.1",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8fdfea39-9105-590c-a25f-013f432b99cc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Firewall State",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Provisioned and ready",
+                    "condition": "{{ vars.steps.Get_Firewall.data.properties.provisioningState | default('', true) == 'Succeeded' }}",
+                    "step_iri": "/api/3/workflow_steps/31040fbe-73f7-553d-879e-aa2e62295e98",
+                    "step_name": "Mark Healthy"
+                  },
+                  {
+                    "option": "Read but not ready",
+                    "condition": "{{ vars.steps.Get_Firewall.data.properties.provisioningState | default('', true) != '' }}",
+                    "step_iri": "/api/3/workflow_steps/841c3183-eab7-53c1-8910-6db2318d1d72",
+                    "step_name": "Mark Not Ready"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/7b5d0c15-20c7-5487-ae7f-1bd0163e23ee",
+                    "step_name": "Mark Not Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "c857c88e-62fa-5bcf-a792-a1f5b057641c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Healthy",
+              "description": null,
+              "arguments": {
+                "outcome": "healthy"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "31040fbe-73f7-553d-879e-aa2e62295e98"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Not Ready",
+              "description": null,
+              "arguments": {
+                "outcome": "not_ready"
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "841c3183-eab7-53c1-8910-6db2318d1d72"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Not Found",
+              "description": null,
+              "arguments": {
+                "outcome": "not_found"
+              },
+              "status": null,
+              "top": "640",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "7b5d0c15-20c7-5487-ae7f-1bd0163e23ee"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/f5802fb4-8320-52c3-8e4e-7ac578e5bc9e",
+              "sourceStep": "/api/3/workflow_steps/6df70c3e-bcc2-55d3-a826-0fb5e6811197",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7074c83b-b777-5819-baa8-593fd906f396"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> Get Firewall",
+              "targetStep": "/api/3/workflow_steps/8fdfea39-9105-590c-a25f-013f432b99cc",
+              "sourceStep": "/api/3/workflow_steps/f5802fb4-8320-52c3-8e4e-7ac578e5bc9e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "959f4110-17ee-5e1f-ab63-739a44b94cfd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Firewall -> Firewall State",
+              "targetStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "sourceStep": "/api/3/workflow_steps/8fdfea39-9105-590c-a25f-013f432b99cc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "06f9f17a-90cb-575c-9269-d3dc2615f156"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Firewall State -> Mark Healthy",
+              "targetStep": "/api/3/workflow_steps/31040fbe-73f7-553d-879e-aa2e62295e98",
+              "sourceStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "label": "Provisioned and ready",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9593d590-92bb-5854-a9a2-0fea81f26a58"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Firewall State -> Mark Not Ready",
+              "targetStep": "/api/3/workflow_steps/841c3183-eab7-53c1-8910-6db2318d1d72",
+              "sourceStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "label": "Read but not ready",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "020cb168-fb6e-5567-b805-d450aab8b8e8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Firewall State -> Mark Not Found",
+              "targetStep": "/api/3/workflow_steps/7b5d0c15-20c7-5487-ae7f-1bd0163e23ee",
+              "sourceStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e9364ef3-5ab8-5a75-a6ad-f62248c7a987"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "e7e91210-07f7-5a01-900a-bf208913b35d",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

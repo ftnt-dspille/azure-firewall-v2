@@ -1,0 +1,342 @@
+# Use-case playbooks for the azure-firewall-v2 connector (v3.0.0).
+#
+#   1. Block Attacker IP at Azure Firewall   block_ip, then get_ip_group to verify; branches on
+#                                            newly blocked, already blocked, block failed, verify failed
+#   2. Roll Back Attacker IP Block           unblock_ip, then get_ip_group to verify; branches on
+#                                            unblocked, already clear, unblock failed, verify failed
+#   3. Inspect Azure Firewall                get_firewall; branches on healthy, not ready, not found
+#
+# Blocking works through a firewall policy rule that references an IP group: the rule denies traffic
+# from every address in the group. The playbooks take the IP group name as an input (default
+# ipg-example) and never hard-code a lab name.
+#
+# Every connector step carries a mock_result shaped like the live captures in fixtures/live/, so
+# `fsrpb run-playbook <name> --mock` runs end to end without Azure. Live runs ignore mock_result.
+# A failed connector step is handled the way the Azure connectors do elsewhere: ignore_errors true,
+# and the decision's default branch is the failure path (a failed step leaves its data empty).
+#
+# Live runs need the connector configured with an Entra ID app registration that holds Key Vault
+# Network Contributor scope on the resource group (see README.md, "Setting up a test environment").
+
+collection: Sample - Azure Firewall v2 - 3.0.0
+description: >-
+  Use-case playbooks for the "Azure Firewall v2" connector: block an attacker IP at the firewall
+  (and verify it), roll the block back, and inspect a firewall. Clone these into your own collection
+  before editing; the sample collection is replaced on connector upgrade.
+visible: true
+tags:
+  - azure-firewall-v2
+  - Microsoft
+  - Azure
+
+playbooks:
+
+  - name: Block Attacker IP at Azure Firewall
+    description: >-
+      Adds an attacker IP address or CIDR range to a firewall IP group, then reads the group back to
+      confirm it is there. Outcome blocked when the address was added, already_blocked when it was
+      already in the group, block_failed when the connector refused the request (invalid address or
+      unknown IP group), and verify_failed when the read-back does not show the address.
+
+      Inputs: ip_address (IPv4/IPv6 address or CIDR), ip_group_name (default ipg-example).
+      Outputs: outcome.
+    is_active: true
+    debug: true
+    parameters: [ip_address, ip_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Block Attacker IP at Azure Firewall
+        inputVariables:
+          - {name: ip_address, type: string, label: IP Address or CIDR}
+          - {name: ip_group_name, type: string, label: IP Group Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Block IP
+        vars:
+          ip: "{{ vars.input.params.ip_address | default('', true) | trim }}"
+          group: "{{ vars.input.params.ip_group_name | default('ipg-example', true) }}"
+
+      - name: Block IP
+        type: connector
+        next: Block Outcome
+        connector: azure-firewall-v2
+        operation: block_ip
+        config: ''
+        params:
+          ip_group_name: '{{ vars.group }}'
+          ips: '{{ vars.ip }}'
+        ignore_errors: true
+        mock_result:
+          data:
+            ip_group_name: ipg-example
+            changed: true
+            added: [203.0.113.210]
+            already_present: []
+            removed: []
+            not_present: []
+            ip_addresses: [203.0.113.200, 203.0.113.210]
+          status: success
+          message: ''
+          operation: block_ip
+
+      - name: Block Outcome
+        type: decision
+        conditions:
+          - display: Newly blocked
+            when: "{{ vars.steps.Block_IP.data.changed | default(false, true) | string | lower == 'true' }}"
+            next: Mark Blocked
+          - display: Already blocked
+            when: "{{ (vars.steps.Block_IP.data.already_present | default([], true) | length) > 0 }}"
+            next: Mark Already Blocked
+        default: Mark Block Failed
+
+      - name: Mark Blocked
+        type: set_variable
+        next: Verify Group
+        vars:
+          path: blocked
+
+      - name: Mark Already Blocked
+        type: set_variable
+        next: Verify Group
+        vars:
+          path: already_blocked
+
+      - name: Mark Block Failed
+        type: set_variable
+        vars:
+          outcome: block_failed
+
+      - name: Verify Group
+        type: connector
+        next: Verified
+        connector: azure-firewall-v2
+        operation: get_ip_group
+        config: ''
+        params:
+          ip_group_name: '{{ vars.group }}'
+        ignore_errors: true
+        mock_result:
+          data:
+            id: /subscriptions/example/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example
+            name: ipg-example
+            location: eastus
+            properties:
+              ipAddresses: [203.0.113.200, 203.0.113.210]
+          status: success
+          message: ''
+          operation: get_ip_group
+
+      - name: Verified
+        type: decision
+        conditions:
+          - display: Address is in the group
+            when: "{{ vars.ip in (vars.steps.Verify_Group.data.properties.ipAddresses | default([], true)) }}"
+            next: Set Outcome
+        default: Mark Verify Failed
+
+      - name: Set Outcome
+        type: set_variable
+        vars:
+          outcome: '{{ vars.path }}'
+
+      - name: Mark Verify Failed
+        type: set_variable
+        vars:
+          outcome: verify_failed
+
+  - name: Roll Back Attacker IP Block
+    description: >-
+      Removes an IP address or CIDR range from a firewall IP group and reads the group back. Outcome
+      unblocked when the address was removed, already_clear when it was not in the group,
+      unblock_failed when the connector refused the request, and verify_failed when the read-back still
+      shows the address.
+
+      Inputs: ip_address, ip_group_name (default ipg-example). Outputs: outcome.
+    is_active: true
+    debug: true
+    parameters: [ip_address, ip_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Roll Back Attacker IP Block
+        inputVariables:
+          - {name: ip_address, type: string, label: IP Address or CIDR}
+          - {name: ip_group_name, type: string, label: IP Group Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Unblock IP
+        vars:
+          ip: "{{ vars.input.params.ip_address | default('', true) | trim }}"
+          group: "{{ vars.input.params.ip_group_name | default('ipg-example', true) }}"
+
+      - name: Unblock IP
+        type: connector
+        next: Unblock Outcome
+        connector: azure-firewall-v2
+        operation: unblock_ip
+        config: ''
+        params:
+          ip_group_name: '{{ vars.group }}'
+          ips: '{{ vars.ip }}'
+        ignore_errors: true
+        mock_result:
+          data:
+            ip_group_name: ipg-example
+            changed: true
+            added: []
+            already_present: []
+            removed: [203.0.113.210]
+            not_present: []
+            ip_addresses: [203.0.113.200]
+          status: success
+          message: ''
+          operation: unblock_ip
+
+      - name: Unblock Outcome
+        type: decision
+        conditions:
+          - display: Removed
+            when: "{{ vars.steps.Unblock_IP.data.changed | default(false, true) | string | lower == 'true' }}"
+            next: Mark Unblocked
+          - display: Already clear
+            when: "{{ (vars.steps.Unblock_IP.data.not_present | default([], true) | length) > 0 }}"
+            next: Mark Already Clear
+        default: Mark Unblock Failed
+
+      - name: Mark Unblocked
+        type: set_variable
+        next: Verify Group
+        vars:
+          path: unblocked
+
+      - name: Mark Already Clear
+        type: set_variable
+        next: Verify Group
+        vars:
+          path: already_clear
+
+      - name: Mark Unblock Failed
+        type: set_variable
+        vars:
+          outcome: unblock_failed
+
+      - name: Verify Group
+        type: connector
+        next: Verified
+        connector: azure-firewall-v2
+        operation: get_ip_group
+        config: ''
+        params:
+          ip_group_name: '{{ vars.group }}'
+        ignore_errors: true
+        mock_result:
+          data:
+            name: ipg-example
+            location: eastus
+            properties:
+              ipAddresses: [203.0.113.200]
+          status: success
+          message: ''
+          operation: get_ip_group
+
+      - name: Verified
+        type: decision
+        conditions:
+          - display: Address is gone from the group
+            when: "{{ vars.ip not in (vars.steps.Verify_Group.data.properties.ipAddresses | default([], true)) }}"
+            next: Set Outcome
+        default: Mark Verify Failed
+
+      - name: Set Outcome
+        type: set_variable
+        vars:
+          outcome: '{{ vars.path }}'
+
+      - name: Mark Verify Failed
+        type: set_variable
+        vars:
+          outcome: verify_failed
+
+  - name: Inspect Azure Firewall
+    description: >-
+      Reads one Azure Firewall and reports whether it is provisioned and ready. Outcome healthy when the
+      provisioning state is Succeeded, not_ready for any other state, and not_found when the connector
+      cannot read the firewall (missing name, or deleted).
+
+      Inputs: firewall_name. Outputs: outcome.
+    is_active: true
+    debug: true
+    parameters: [firewall_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Inspect Azure Firewall
+        inputVariables:
+          - {name: firewall_name, type: string, label: Firewall Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Get Firewall
+        vars:
+          firewall: "{{ vars.input.params.firewall_name | default('afw-example', true) }}"
+
+      - name: Get Firewall
+        type: connector
+        next: Firewall State
+        connector: azure-firewall-v2
+        operation: get_firewall
+        config: ''
+        params:
+          firewall_name: '{{ vars.firewall }}'
+        ignore_errors: true
+        mock_result:
+          data:
+            name: afw-example
+            location: eastus
+            properties:
+              provisioningState: Succeeded
+          status: success
+          message: ''
+          operation: get_firewall
+
+      - name: Firewall State
+        type: decision
+        conditions:
+          - display: Provisioned and ready
+            when: "{{ vars.steps.Get_Firewall.data.properties.provisioningState | default('', true) == 'Succeeded' }}"
+            next: Mark Healthy
+          - display: Read but not ready
+            when: "{{ vars.steps.Get_Firewall.data.properties.provisioningState | default('', true) != '' }}"
+            next: Mark Not Ready
+        default: Mark Not Found
+
+      - name: Mark Healthy
+        type: set_variable
+        vars:
+          outcome: healthy
+
+      - name: Mark Not Ready
+        type: set_variable
+        vars:
+          outcome: not_ready
+
+      - name: Mark Not Found
+        type: set_variable
+        vars:
+          outcome: not_found

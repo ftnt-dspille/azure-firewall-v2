@@ -1,0 +1,5 @@
+{
+  "error": "404: ResourceNotFound: The Resource 'Microsoft.Network/azureFirewalls/afw-does-not-exist' under resource group 'rg-example' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix",
+  "source": "live",
+  "status": 404
+}

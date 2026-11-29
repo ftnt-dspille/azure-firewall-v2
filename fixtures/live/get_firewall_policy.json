@@ -1,0 +1,29 @@
+{
+  "etag": "00000000-0000-0000-0000-000000000004",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example",
+  "location": "eastus",
+  "name": "fwp-example",
+  "properties": {
+    "childPolicies": [],
+    "firewalls": [
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/azureFirewalls/afw-example"
+      }
+    ],
+    "provisioningState": "Succeeded",
+    "ruleCollectionGroups": [
+      {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example/ruleCollectionGroups/rcg-example"
+      }
+    ],
+    "size": "0.001255989 MB",
+    "sku": {
+      "tier": "Basic"
+    },
+    "threatIntelMode": "Alert"
+  },
+  "tags": {
+    "lab-role": "soar-test"
+  },
+  "type": "Microsoft.Network/FirewallPolicies"
+}

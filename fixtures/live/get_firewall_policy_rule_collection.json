@@ -1,0 +1,44 @@
+{
+  "etag": "00000000-0000-0000-0000-000000000005",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-example/ruleCollectionGroups/rcg-example",
+  "location": "eastus",
+  "name": "rcg-example",
+  "properties": {
+    "priority": 100,
+    "provisioningState": "Succeeded",
+    "ruleCollections": [
+      {
+        "action": {
+          "type": "Deny"
+        },
+        "name": "rc-blocklist",
+        "priority": 100,
+        "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+        "rules": [
+          {
+            "destinationAddresses": [
+              "*"
+            ],
+            "destinationFqdns": [],
+            "destinationIpGroups": [],
+            "destinationPorts": [
+              "*"
+            ],
+            "ipProtocols": [
+              "Any"
+            ],
+            "ipv6Rule": false,
+            "name": "deny-blocklist",
+            "ruleType": "NetworkRule",
+            "sourceAddresses": [],
+            "sourceIpGroups": [
+              "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example"
+            ]
+          }
+        ]
+      }
+    ],
+    "size": "0.00171566 MB"
+  },
+  "type": "Microsoft.Network/FirewallPolicies/RuleCollectionGroups"
+}

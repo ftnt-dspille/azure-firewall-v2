@@ -1,0 +1,5 @@
+{
+  "source": "synthetic",
+  "status": 429,
+  "error": "429: TooManyRequests: The request is being throttled. Retry after the time in the Retry-After header."
+}
