@@ -1,0 +1,211 @@
+{
+  "connector": "azure-firewall-v2",
+  "version": "3.0.1",
+  "ops_total": 13,
+  "ops": [
+    {
+      "op": "get_firewalls_list",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": "firewalls in the configuration's resource group (none while the lab is torn down)",
+      "ref": "op:1"
+    },
+    {
+      "op": "get_all_ip_group",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:2"
+    },
+    {
+      "op": "get_firewall_policies",
+      "version": "3.0.1",
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
+    },
+    {
+      "op": "get_firewall",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": "needs the lab firewall",
+      "ref": "op:4",
+      "id": "get_firewall_lab",
+      "reason": "missing: seed:fw_firewall_name"
+    },
+    {
+      "op": "get_firewall_policy",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": "needs the lab policy",
+      "ref": "op:5",
+      "id": "get_firewall_policy_lab",
+      "reason": "missing: seed:fw_policy_name"
+    },
+    {
+      "op": "get_firewall_policy_rule_collection_groups",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": null,
+      "ref": "op:6",
+      "reason": "missing: seed:fw_policy_name"
+    },
+    {
+      "op": "get_ip_group",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": null,
+      "ref": "op:7",
+      "id": "get_ip_group_lab",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "op": "block_ip",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": "adds a blocked address to the lab IP group",
+      "ref": "op:8",
+      "id": "block_ip_lab",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "op": "unblock_ip",
+      "version": "3.0.1",
+      "status": "needs-provisioning",
+      "note": null,
+      "ref": "op:9",
+      "id": "unblock_ip_lab",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "op": "get_firewall",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "404 for a firewall that does not exist",
+      "ref": "op:10",
+      "id": "get_firewall_missing"
+    },
+    {
+      "op": "get_ip_group",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:11",
+      "id": "get_ip_group_missing"
+    },
+    {
+      "op": "get_firewall_policy",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:12",
+      "id": "get_firewall_policy_missing"
+    },
+    {
+      "op": "block_ip",
+      "version": "3.0.1",
+      "status": "expected-error",
+      "note": "refused before any call: the address is not an IP or CIDR",
+      "ref": "op:13",
+      "id": "block_ip_invalid_address"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "block_new",
+      "version": "3.0.1",
+      "status": null,
+      "expected_outcome": "blocked",
+      "result": "needs-provisioning",
+      "ref": "run:1",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "branch": "block_already_blocked",
+      "version": "3.0.1",
+      "status": null,
+      "expected_outcome": "already_blocked",
+      "result": "needs-provisioning",
+      "ref": "run:2",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "branch": "block_invalid_ip",
+      "version": "3.0.1",
+      "status": null,
+      "expected_outcome": "block_failed",
+      "result": "needs-provisioning",
+      "ref": "run:3",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "branch": "block_unknown_group",
+      "version": "3.0.1",
+      "status": "finished with error",
+      "expected_outcome": "block_failed",
+      "result": "live",
+      "ref": "run:4"
+    },
+    {
+      "branch": "unblock_removed",
+      "version": "3.0.1",
+      "status": null,
+      "expected_outcome": "unblocked",
+      "result": "needs-provisioning",
+      "ref": "run:5",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "branch": "unblock_already_clear",
+      "version": "3.0.1",
+      "status": null,
+      "expected_outcome": "already_clear",
+      "result": "needs-provisioning",
+      "ref": "run:6",
+      "reason": "missing: seed:fw_ip_group_name"
+    },
+    {
+      "branch": "unblock_unknown_group",
+      "version": "3.0.1",
+      "status": "finished with error",
+      "expected_outcome": "unblock_failed",
+      "result": "live",
+      "ref": "run:7"
+    },
+    {
+      "branch": "inspect_healthy",
+      "version": "3.0.1",
+      "status": null,
+      "expected_outcome": "healthy",
+      "result": "needs-provisioning",
+      "ref": "run:8",
+      "reason": "missing: seed:fw_firewall_name"
+    },
+    {
+      "branch": "inspect_not_found",
+      "version": "3.0.1",
+      "status": "finished with error",
+      "expected_outcome": "not_found",
+      "result": "live",
+      "ref": "run:9"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "delete_firewall, delete_firewall_policy, delete_ip_group, update_firewall_tags, update_firewall_policy_tags",
+      "reason": "the firewall bills by the hour and is created by make seed for a live window only; deletes and tag writes on it run in that window, not in the standing harness. make teardown removes the objects"
+    },
+    {
+      "item": "verify_failed branches of Block and Roll Back",
+      "reason": "the verify step cannot be made to fail on a healthy group; no live run of that outcome is possible"
+    },
+    {
+      "item": "401 under a configuration with a wrong secret, and 403 under a configuration without the subscription or group",
+      "reason": "need second configurations; the capture (tools/capture_firewall.py) runs them with the box's alternate configurations"
+    },
+    {
+      "item": "HTTP 429 from Azure",
+      "reason": "throttling cannot be provoked on demand; the 429 mock is synthetic"
+    }
+  ]
+}

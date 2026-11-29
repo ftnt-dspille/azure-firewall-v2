@@ -5,7 +5,7 @@ group, and nothing here references a real host.
 
   python tools/seed_firewall.py prepare   # free objects: IP group, policy, rule collection group
   python tools/seed_firewall.py firewall  # the billable parts: public IP and Basic firewall (about 10 min)
-  python tools/seed_firewall.py teardown  # safety net: deletes whatever still exists, firewall first
+  python tools/seed_firewall.py teardown  # deletes the firewall and its public IPs (and policy, IP group), firewall first
 
 Environment: AZ_RESOURCE_GROUP (default rg-example), AZ_LOCATION (default eastus), and optional name overrides
 AZ_VNET, AZ_FIREWALL_NAME, AZ_FIREWALL_POLICY_NAME, AZ_IP_GROUP_NAME, AZ_RULE_GROUP_NAME, AZ_PUBLIC_IP_NAME. The
@@ -31,6 +31,24 @@ POLICY = os.environ.get('AZ_FIREWALL_POLICY_NAME', 'fwp-example')
 IP_GROUP = os.environ.get('AZ_IP_GROUP_NAME', 'ipg-example')
 RULE_GROUP = os.environ.get('AZ_RULE_GROUP_NAME', 'rcg-example')
 SEED_IP = '203.0.113.200'
+SEED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, 'scratch', 'seed.json')
+SEED_KEYS = {'fw_resource_group': RG, 'fw_firewall_name': FIREWALL, 'fw_policy_name': POLICY,
+             'fw_ip_group_name': IP_GROUP, 'fw_rule_group_name': RULE_GROUP, 'fw_public_ip_name': PUBLIC_IP}
+
+
+def _update_seed(present: bool) -> None:
+    """scratch/seed.json (gitignored) holds the names the live.yaml placeholders read. Teardown removes them, so
+    the live firewall checks report needs-provisioning until the next seed."""
+    path = os.path.normpath(SEED_FILE)
+    seed = json.load(open(path)) if os.path.isfile(path) else {}
+    for key in SEED_KEYS:
+        seed.pop(key, None)
+    if present:
+        seed.update(SEED_KEYS)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as fh:
+        json.dump(seed, fh, indent=2)
+        fh.write('\n')
 
 
 def az(*args: str, check: bool = True) -> str:
@@ -86,11 +104,13 @@ def firewall() -> None:
            '--vnet-name', VNET, '--public-ip', PUBLIC_IP, '--firewall-policy', POLICY,
            '--sku', 'AZFW_VNet', '--tier', 'Basic',
            '--conf-name', 'fw-ipconfig', '--m-conf-name', 'mgmt-ipconfig', '--m-public-ip', MGMT_PUBLIC_IP)
+    _update_seed(present=True)
     print('firewall provisioning state:',
           az('network', 'firewall', 'show', '-g', RG, '-n', FIREWALL, '--query', 'provisioningState'))
 
 
 def teardown() -> None:
+    _update_seed(present=False)
     if exists('network', 'firewall', 'show', '-g', RG, '-n', FIREWALL):
         az('network', 'firewall', 'delete', '-g', RG, '-n', FIREWALL)
     for pip in (PUBLIC_IP, MGMT_PUBLIC_IP):

@@ -1,0 +1,118 @@
+# Live test for azure-firewall-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The lab firewall is NOT kept running (it bills by the hour). Its
+# names come from scratch/seed.json, written by `make seed` and cleared by `make teardown`. While those names are
+# absent, every operation and branch that needs the firewall reports needs-provisioning, which is not a failure.
+# The configuration's resource group answers the rest (lists, expected refusals of missing names). Branches whose
+# playbook step has ignore_errors finish with an error by design; expect_status says so.
+connector: azure-firewall-v2
+config: "azure-firewall-v2-lab"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: get_firewalls_list
+    params: {fetch_using: "Resource Group"}
+    note: "firewalls in the configuration's resource group (none while the lab is torn down)"
+  - op: get_all_ip_group
+    params: {fetch_using: "Resource Group"}
+  - op: get_firewall_policies
+    params: {fetch_using: "Resource Group"}
+  - op: get_firewall
+    id: get_firewall_lab
+    params: {firewall_name: "${seed:fw_firewall_name}"}
+    note: "needs the lab firewall"
+  - op: get_firewall_policy
+    id: get_firewall_policy_lab
+    params: {firewall_policy_name: "${seed:fw_policy_name}"}
+    note: "needs the lab policy"
+  - op: get_firewall_policy_rule_collection_groups
+    params: {firewall_policy_name: "${seed:fw_policy_name}"}
+  - op: get_ip_group
+    id: get_ip_group_lab
+    params: {ip_group_name: "${seed:fw_ip_group_name}"}
+  - op: block_ip
+    id: block_ip_lab
+    params: {ip_group_name: "${seed:fw_ip_group_name}", ips: "203.0.113.10"}
+    note: "adds a blocked address to the lab IP group"
+  - op: unblock_ip
+    id: unblock_ip_lab
+    params: {ip_group_name: "${seed:fw_ip_group_name}", ips: "203.0.113.10"}
+  - op: get_firewall
+    id: get_firewall_missing
+    params: {firewall_name: afw-does-not-exist-example}
+    expect: error
+    expect_error: "404"
+    note: "404 for a firewall that does not exist"
+  - op: get_ip_group
+    id: get_ip_group_missing
+    params: {ip_group_name: ipg-does-not-exist-example}
+    expect: error
+    expect_error: "404"
+  - op: get_firewall_policy
+    id: get_firewall_policy_missing
+    params: {firewall_policy_name: fwp-does-not-exist-example}
+    expect: error
+    expect_error: "404"
+  - op: block_ip
+    id: block_ip_invalid_address
+    params: {ip_group_name: ipg-does-not-exist-example, ips: "not-an-address"}
+    expect: error
+    note: "refused before any call: the address is not an IP or CIDR"
+branches:
+  - name: block_new
+    playbook: "Block Attacker IP at Azure Firewall"
+    env: {ip_address: "203.0.113.10", ip_group_name: "${seed:fw_ip_group_name}"}
+    expect_step: "Mark Blocked"
+    expect_outcome: blocked
+  - name: block_already_blocked
+    playbook: "Block Attacker IP at Azure Firewall"
+    env: {ip_address: "203.0.113.10", ip_group_name: "${seed:fw_ip_group_name}"}
+    expect_step: "Mark Already Blocked"
+    expect_outcome: already_blocked
+  - name: block_invalid_ip
+    playbook: "Block Attacker IP at Azure Firewall"
+    env: {ip_address: "not-an-address", ip_group_name: "${seed:fw_ip_group_name}"}
+    expect_step: "Mark Block Failed"
+    expect_outcome: block_failed
+  - name: block_unknown_group
+    playbook: "Block Attacker IP at Azure Firewall"
+    env: {ip_address: "203.0.113.10", ip_group_name: ipg-does-not-exist-example}
+    expect_status: "finished with error"
+    expect_step: "Mark Block Failed"
+    expect_outcome: block_failed
+  - name: unblock_removed
+    playbook: "Roll Back Attacker IP Block"
+    env: {ip_address: "203.0.113.10", ip_group_name: "${seed:fw_ip_group_name}"}
+    expect_step: "Mark Unblocked"
+    expect_outcome: unblocked
+  - name: unblock_already_clear
+    playbook: "Roll Back Attacker IP Block"
+    env: {ip_address: "203.0.113.10", ip_group_name: "${seed:fw_ip_group_name}"}
+    expect_step: "Mark Already Clear"
+    expect_outcome: already_clear
+  - name: unblock_unknown_group
+    playbook: "Roll Back Attacker IP Block"
+    env: {ip_address: "203.0.113.10", ip_group_name: ipg-does-not-exist-example}
+    expect_status: "finished with error"
+    expect_step: "Mark Unblock Failed"
+    expect_outcome: unblock_failed
+  - name: inspect_healthy
+    playbook: "Inspect Azure Firewall"
+    env: {firewall_name: "${seed:fw_firewall_name}"}
+    expect_step: "Mark Healthy"
+    expect_outcome: healthy
+  - name: inspect_not_found
+    playbook: "Inspect Azure Firewall"
+    env: {firewall_name: afw-does-not-exist-example}
+    expect_status: "finished with error"
+    expect_step: "Mark Not Found"
+    expect_outcome: not_found
+not_live_testable:
+  - item: "delete_firewall, delete_firewall_policy, delete_ip_group, update_firewall_tags, update_firewall_policy_tags"
+    reason: "the firewall bills by the hour and is created by make seed for a live window only; deletes and tag writes on it run in that window, not in the standing harness. make teardown removes the objects"
+  - item: "verify_failed branches of Block and Roll Back"
+    reason: "the verify step cannot be made to fail on a healthy group; no live run of that outcome is possible"
+  - item: "401 under a configuration with a wrong secret, and 403 under a configuration without the subscription or group"
+    reason: "need second configurations; the capture (tools/capture_firewall.py) runs them with the box's alternate configurations"
+  - item: "HTTP 429 from Azure"
+    reason: "throttling cannot be provoked on demand; the 429 mock is synthetic"

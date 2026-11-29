@@ -177,3 +177,16 @@ group were created free of charge and deleted by the connector's delete operatio
 ## Packaging
 
 Release artifacts are built from the connector sources; README, release notes, tests and tools are not shipped in the package.
+
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No Azure call.
+- `make seed`: creates the billable firewall lab (about 10 minutes) and writes its names to `scratch/seed.json`.
+  Not run by the standing harness; the names in `scratch/seed.json` are what `live.yaml` reads.
+- `make teardown`: deletes the firewall, its public IPs, policy and IP group, and clears the names from
+  `scratch/seed.json`. Run after each live window; the firewall bills by the hour.
+- `make warm INSTANCE=<alias>`: writes `.cache/fsr_reference.db`, the box's catalog copy for the playbook compile.
+- `make live INSTANCE=<alias>`: installs the staged connector if the box does not serve it, compiles and deploys
+  the playbooks, runs every operation and branch in `live.yaml`, and writes `docs/live-record.json`. Firewall
+  items report needs-provisioning while the lab firewall is torn down. Add `LIVE_ENV=<envrun file>` for
+  credentials and `PYFSR="-e /path/to/pyfsr"` for a local pyfsr build.
