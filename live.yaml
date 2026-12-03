@@ -41,22 +41,23 @@ ops:
     id: get_firewall_missing
     params: {firewall_name: afw-does-not-exist-example}
     expect: error
-    expect_error: "404"
+    expect_error: {code: ResourceNotFound}
     note: "404 for a firewall that does not exist"
   - op: get_ip_group
     id: get_ip_group_missing
     params: {ip_group_name: ipg-does-not-exist-example}
     expect: error
-    expect_error: "404"
+    expect_error: {code: ResourceNotFound}
   - op: get_firewall_policy
     id: get_firewall_policy_missing
     params: {firewall_policy_name: fwp-does-not-exist-example}
     expect: error
-    expect_error: "404"
+    expect_error: {code: ResourceNotFound}
   - op: block_ip
     id: block_ip_invalid_address
     params: {ip_group_name: ipg-does-not-exist-example, ips: "not-an-address"}
     expect: error
+    expect_error: {contains: "not an IP address or CIDR"}
     note: "refused before any call: the address is not an IP or CIDR"
 branches:
   - name: block_new
@@ -72,6 +73,7 @@ branches:
   - name: block_invalid_ip
     playbook: "Block Attacker IP at Azure Firewall"
     env: {ip_address: "not-an-address", ip_group_name: "${seed:fw_ip_group_name}"}
+    expect_status: "finished with error"
     expect_step: "Mark Block Failed"
     expect_outcome: block_failed
   - name: block_unknown_group

@@ -27,116 +27,115 @@
     {
       "op": "get_firewall",
       "version": "3.0.1",
-      "status": "needs-provisioning",
+      "status": "ok",
       "note": "needs the lab firewall",
       "ref": "op:4",
-      "id": "get_firewall_lab",
-      "reason": "missing: seed:fw_firewall_name"
+      "id": "get_firewall_lab"
     },
     {
       "op": "get_firewall_policy",
       "version": "3.0.1",
-      "status": "needs-provisioning",
+      "status": "ok",
       "note": "needs the lab policy",
       "ref": "op:5",
-      "id": "get_firewall_policy_lab",
-      "reason": "missing: seed:fw_policy_name"
+      "id": "get_firewall_policy_lab"
     },
     {
       "op": "get_firewall_policy_rule_collection_groups",
       "version": "3.0.1",
-      "status": "needs-provisioning",
+      "status": "ok",
       "note": null,
-      "ref": "op:6",
-      "reason": "missing: seed:fw_policy_name"
+      "ref": "op:6"
     },
     {
       "op": "get_ip_group",
       "version": "3.0.1",
-      "status": "needs-provisioning",
+      "status": "ok",
       "note": null,
       "ref": "op:7",
-      "id": "get_ip_group_lab",
-      "reason": "missing: seed:fw_ip_group_name"
+      "id": "get_ip_group_lab"
     },
     {
       "op": "block_ip",
       "version": "3.0.1",
-      "status": "needs-provisioning",
+      "status": "ok",
       "note": "adds a blocked address to the lab IP group",
       "ref": "op:8",
-      "id": "block_ip_lab",
-      "reason": "missing: seed:fw_ip_group_name"
+      "id": "block_ip_lab"
     },
     {
       "op": "unblock_ip",
       "version": "3.0.1",
-      "status": "needs-provisioning",
+      "status": "ok",
       "note": null,
       "ref": "op:9",
-      "id": "unblock_ip_lab",
-      "reason": "missing: seed:fw_ip_group_name"
+      "id": "unblock_ip_lab"
     },
     {
       "op": "get_firewall",
       "version": "3.0.1",
       "status": "expected-error",
       "note": "404 for a firewall that does not exist",
-      "ref": "op:10",
-      "id": "get_firewall_missing"
+      "ref": "op:1",
+      "id": "get_firewall_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: 404: ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: azure-firewall-v2V3.0.1"
     },
     {
       "op": "get_ip_group",
       "version": "3.0.1",
       "status": "expected-error",
       "note": null,
-      "ref": "op:11",
-      "id": "get_ip_group_missing"
+      "ref": "op:2",
+      "id": "get_ip_group_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: 404: ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: azure-firewall-v2V3.0.1"
     },
     {
       "op": "get_firewall_policy",
       "version": "3.0.1",
       "status": "expected-error",
       "note": null,
-      "ref": "op:12",
-      "id": "get_firewall_policy_missing"
+      "ref": "op:3",
+      "id": "get_firewall_policy_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: 404: ResourceNotFound: The Resource '<host>/<token>' under resource group '<name>' was not found. For more details please go to <url> Connector :: azure-firewall-v2V3.0.1"
     },
     {
       "op": "block_ip",
       "version": "3.0.1",
       "status": "expected-error",
       "note": "refused before any call: the address is not an IP or CIDR",
-      "ref": "op:13",
-      "id": "block_ip_invalid_address"
+      "ref": "op:4",
+      "id": "block_ip_invalid_address",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Invalid input for block_ip: ips: Value error, not an IP address or CIDR: not-an-address Connector :: azure-firewall-v2V3.0.1"
     }
   ],
   "branches": [
     {
       "branch": "block_new",
       "version": "3.0.1",
-      "status": null,
+      "status": "finished",
       "expected_outcome": "blocked",
-      "result": "needs-provisioning",
-      "ref": "run:1",
-      "reason": "missing: seed:fw_ip_group_name"
+      "result": "live",
+      "ref": "run:1"
     },
     {
       "branch": "block_already_blocked",
       "version": "3.0.1",
-      "status": null,
+      "status": "finished",
       "expected_outcome": "already_blocked",
-      "result": "needs-provisioning",
-      "ref": "run:2",
-      "reason": "missing: seed:fw_ip_group_name"
+      "result": "live",
+      "ref": "run:2"
     },
     {
       "branch": "block_invalid_ip",
       "version": "3.0.1",
-      "status": null,
+      "status": "finished with error",
       "expected_outcome": "block_failed",
-      "result": "needs-provisioning",
-      "ref": "run:3",
-      "reason": "missing: seed:fw_ip_group_name"
+      "result": "live",
+      "ref": "run:1"
     },
     {
       "branch": "block_unknown_group",
@@ -149,20 +148,18 @@
     {
       "branch": "unblock_removed",
       "version": "3.0.1",
-      "status": null,
+      "status": "finished",
       "expected_outcome": "unblocked",
-      "result": "needs-provisioning",
-      "ref": "run:5",
-      "reason": "missing: seed:fw_ip_group_name"
+      "result": "live",
+      "ref": "run:5"
     },
     {
       "branch": "unblock_already_clear",
       "version": "3.0.1",
-      "status": null,
+      "status": "finished",
       "expected_outcome": "already_clear",
-      "result": "needs-provisioning",
-      "ref": "run:6",
-      "reason": "missing: seed:fw_ip_group_name"
+      "result": "live",
+      "ref": "run:6"
     },
     {
       "branch": "unblock_unknown_group",
@@ -175,11 +172,10 @@
     {
       "branch": "inspect_healthy",
       "version": "3.0.1",
-      "status": null,
+      "status": "finished",
       "expected_outcome": "healthy",
-      "result": "needs-provisioning",
-      "ref": "run:8",
-      "reason": "missing: seed:fw_firewall_name"
+      "result": "live",
+      "ref": "run:8"
     },
     {
       "branch": "inspect_not_found",
