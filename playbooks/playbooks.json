@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Firewall v2 - 3.0.0",
+      "name": "Sample - Azure Firewall v2 - 3.0.2",
       "description": "Use-case playbooks for the \"Azure Firewall v2\" connector: block an attacker IP at the firewall (and verify it), roll the block back, and inspect a firewall. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
-      "uuid": "872b83ca-9b28-5752-81e0-c917657bfdad",
+      "uuid": "f854a0f3-cbcf-54af-90ae-d150679b9977",
       "recordTags": [
         "azure-firewall-v2",
         "Microsoft",
@@ -36,10 +36,10 @@
             "ip_group_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795970871,
-          "collection": "/api/3/workflow_collections/872b83ca-9b28-5752-81e0-c917657bfdad",
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/9aa76917-a49a-5993-ae6a-a5d74ce766e6",
+          "triggerStep": "/api/3/workflow_steps/0f5a3b4d-1b64-5f32-b2ba-f394af38793f",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -50,12 +50,16 @@
                   {
                     "name": "ip_address",
                     "type": "string",
-                    "label": "IP Address or CIDR"
+                    "label": "IP Address or CIDR",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "ip_group_name",
                     "type": "string",
-                    "label": "IP Group Name"
+                    "label": "IP Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Block Attacker IP at Azure Firewall",
@@ -96,7 +100,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "9aa76917-a49a-5993-ae6a-a5d74ce766e6"
+              "uuid": "0f5a3b4d-1b64-5f32-b2ba-f394af38793f"
             },
             {
               "@type": "WorkflowStep",
@@ -111,7 +115,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "ce16ae7d-8812-5a1b-9b5a-6fee4df0952f"
+              "uuid": "2618a34d-2f0a-5d6a-9cb7-27fa9f1b99f7"
             },
             {
               "@type": "WorkflowStep",
@@ -127,7 +131,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"ip_group_name\": \"ipg-example\",\n    \"changed\": true,\n    \"added\": [\n      \"203.0.113.210\"\n    ],\n    \"already_present\": [],\n    \"removed\": [],\n    \"not_present\": [],\n    \"ip_addresses\": [\n      \"203.0.113.200\",\n      \"203.0.113.210\"\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"block_ip\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Block IP",
                 "step_variables": [],
@@ -138,7 +142,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "d804f13a-c1d2-5df8-9397-da46e77a577a"
+              "uuid": "aab2d558-ccfb-5e1f-95a3-89e7a63b5023"
             },
             {
               "@type": "WorkflowStep",
@@ -149,19 +153,19 @@
                   {
                     "option": "Newly blocked",
                     "condition": "{{ vars.steps.Block_IP.data.changed | default(false, true) | string | lower == 'true' }}",
-                    "step_iri": "/api/3/workflow_steps/51d837e7-2466-58f8-8719-1bf883d4dce2",
+                    "step_iri": "/api/3/workflow_steps/fce66485-7753-5900-8b90-7858456ff853",
                     "step_name": "Mark Blocked"
                   },
                   {
                     "option": "Already blocked",
                     "condition": "{{ (vars.steps.Block_IP.data.already_present | default([], true) | length) > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/42bb3a08-3f25-57c7-877b-934ef4a07663",
+                    "step_iri": "/api/3/workflow_steps/df07b19a-8134-5ea1-8aa3-4dc59451a2cb",
                     "step_name": "Mark Already Blocked"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/b0ab5133-474a-531f-8ab7-8882f56ab1f1",
+                    "step_iri": "/api/3/workflow_steps/dc72dafa-36e3-5f4d-96ea-1532255c63df",
                     "step_name": "Mark Block Failed"
                   }
                 ]
@@ -171,7 +175,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "738fe116-d873-5d42-8fdc-393883d4258e"
+              "uuid": "ff5ba468-4f85-57da-bc86-0b034dc666a1"
             },
             {
               "@type": "WorkflowStep",
@@ -185,7 +189,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "51d837e7-2466-58f8-8719-1bf883d4dce2"
+              "uuid": "fce66485-7753-5900-8b90-7858456ff853"
             },
             {
               "@type": "WorkflowStep",
@@ -199,7 +203,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "42bb3a08-3f25-57c7-877b-934ef4a07663"
+              "uuid": "df07b19a-8134-5ea1-8aa3-4dc59451a2cb"
             },
             {
               "@type": "WorkflowStep",
@@ -213,7 +217,7 @@
               "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "b0ab5133-474a-531f-8ab7-8882f56ab1f1"
+              "uuid": "dc72dafa-36e3-5f4d-96ea-1532255c63df"
             },
             {
               "@type": "WorkflowStep",
@@ -228,7 +232,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/example/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example\",\n    \"name\": \"ipg-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"ipAddresses\": [\n        \"203.0.113.200\",\n        \"203.0.113.210\"\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_ip_group\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall IP Group",
                 "step_variables": [],
@@ -239,7 +243,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "3183baae-6609-511e-84b8-8d192e245a8e"
+              "uuid": "a866761f-8620-52a4-b675-a9a584887cc8"
             },
             {
               "@type": "WorkflowStep",
@@ -250,13 +254,13 @@
                   {
                     "option": "Address is in the group",
                     "condition": "{{ vars.ip in (vars.steps.Verify_Group.data.properties.ipAddresses | default([], true)) }}",
-                    "step_iri": "/api/3/workflow_steps/31b59e52-7bb7-5953-8b42-c19a87c8a3f5",
+                    "step_iri": "/api/3/workflow_steps/96b9f9d4-1a35-56df-93a1-3f7b784dbdd0",
                     "step_name": "Set Outcome"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/33b39284-c4b7-543c-848f-3b1c90d980c6",
+                    "step_iri": "/api/3/workflow_steps/4b2304bd-6e07-5b62-baac-8ab0d01b9834",
                     "step_name": "Mark Verify Failed"
                   }
                 ]
@@ -266,7 +270,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "f337d97b-a517-5162-b8d9-0f7c2b4101f7"
+              "uuid": "b939f2da-a652-50ce-8b54-1c3eab4b3e59"
             },
             {
               "@type": "WorkflowStep",
@@ -280,7 +284,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "31b59e52-7bb7-5953-8b42-c19a87c8a3f5"
+              "uuid": "96b9f9d4-1a35-56df-93a1-3f7b784dbdd0"
             },
             {
               "@type": "WorkflowStep",
@@ -294,126 +298,126 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "33b39284-c4b7-543c-848f-3b1c90d980c6"
+              "uuid": "4b2304bd-6e07-5b62-baac-8ab0d01b9834"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/ce16ae7d-8812-5a1b-9b5a-6fee4df0952f",
-              "sourceStep": "/api/3/workflow_steps/9aa76917-a49a-5993-ae6a-a5d74ce766e6",
+              "targetStep": "/api/3/workflow_steps/2618a34d-2f0a-5d6a-9cb7-27fa9f1b99f7",
+              "sourceStep": "/api/3/workflow_steps/0f5a3b4d-1b64-5f32-b2ba-f394af38793f",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "29b0008f-1007-5f4c-a55e-2f1e6268135e"
+              "uuid": "26906402-41cf-5123-8ab5-2003a10684fa"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> Block IP",
-              "targetStep": "/api/3/workflow_steps/d804f13a-c1d2-5df8-9397-da46e77a577a",
-              "sourceStep": "/api/3/workflow_steps/ce16ae7d-8812-5a1b-9b5a-6fee4df0952f",
+              "targetStep": "/api/3/workflow_steps/aab2d558-ccfb-5e1f-95a3-89e7a63b5023",
+              "sourceStep": "/api/3/workflow_steps/2618a34d-2f0a-5d6a-9cb7-27fa9f1b99f7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c070e4a0-3461-524d-88bd-8090fa075f2a"
+              "uuid": "1ac173bd-68b3-5a20-8358-15c0e113c7e5"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block IP -> Block Outcome",
-              "targetStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
-              "sourceStep": "/api/3/workflow_steps/d804f13a-c1d2-5df8-9397-da46e77a577a",
+              "targetStep": "/api/3/workflow_steps/ff5ba468-4f85-57da-bc86-0b034dc666a1",
+              "sourceStep": "/api/3/workflow_steps/aab2d558-ccfb-5e1f-95a3-89e7a63b5023",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "d2a0423a-ba03-594d-ac49-9ecf34fdc937"
+              "uuid": "410bdb22-f26c-5a9d-8152-246c53690db6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block Outcome -> Mark Blocked",
-              "targetStep": "/api/3/workflow_steps/51d837e7-2466-58f8-8719-1bf883d4dce2",
-              "sourceStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "targetStep": "/api/3/workflow_steps/fce66485-7753-5900-8b90-7858456ff853",
+              "sourceStep": "/api/3/workflow_steps/ff5ba468-4f85-57da-bc86-0b034dc666a1",
               "label": "Newly blocked",
               "isExecuted": false,
               "group": null,
-              "uuid": "9d06276e-c0d4-5eea-abe6-864e7e00ce50"
+              "uuid": "07f2e439-58fc-5986-b377-0c61ec927d21"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block Outcome -> Mark Already Blocked",
-              "targetStep": "/api/3/workflow_steps/42bb3a08-3f25-57c7-877b-934ef4a07663",
-              "sourceStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "targetStep": "/api/3/workflow_steps/df07b19a-8134-5ea1-8aa3-4dc59451a2cb",
+              "sourceStep": "/api/3/workflow_steps/ff5ba468-4f85-57da-bc86-0b034dc666a1",
               "label": "Already blocked",
               "isExecuted": false,
               "group": null,
-              "uuid": "f3d10dd3-b1e5-5338-8774-241ee5593ee2"
+              "uuid": "dd5ef740-d487-5f39-942e-462f1a335dd8"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Block Outcome -> Mark Block Failed",
-              "targetStep": "/api/3/workflow_steps/b0ab5133-474a-531f-8ab7-8882f56ab1f1",
-              "sourceStep": "/api/3/workflow_steps/738fe116-d873-5d42-8fdc-393883d4258e",
+              "targetStep": "/api/3/workflow_steps/dc72dafa-36e3-5f4d-96ea-1532255c63df",
+              "sourceStep": "/api/3/workflow_steps/ff5ba468-4f85-57da-bc86-0b034dc666a1",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "67b389a0-69e9-5e2a-8855-a341693c43c6"
+              "uuid": "7bea1a72-4bec-5bf1-92f6-803469a5f8fb"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Blocked -> Verify Group",
-              "targetStep": "/api/3/workflow_steps/3183baae-6609-511e-84b8-8d192e245a8e",
-              "sourceStep": "/api/3/workflow_steps/51d837e7-2466-58f8-8719-1bf883d4dce2",
+              "targetStep": "/api/3/workflow_steps/a866761f-8620-52a4-b675-a9a584887cc8",
+              "sourceStep": "/api/3/workflow_steps/fce66485-7753-5900-8b90-7858456ff853",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "3f5ed385-df24-5a44-b450-f087ae33fb3d"
+              "uuid": "1e417a79-9211-56e0-ab8a-c20b71eea2f6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Already Blocked -> Verify Group",
-              "targetStep": "/api/3/workflow_steps/3183baae-6609-511e-84b8-8d192e245a8e",
-              "sourceStep": "/api/3/workflow_steps/42bb3a08-3f25-57c7-877b-934ef4a07663",
+              "targetStep": "/api/3/workflow_steps/a866761f-8620-52a4-b675-a9a584887cc8",
+              "sourceStep": "/api/3/workflow_steps/df07b19a-8134-5ea1-8aa3-4dc59451a2cb",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c7499481-176d-502f-99df-f6018867c9bc"
+              "uuid": "0d61cc26-d2dc-5b24-9b9f-afa3c8fbdf0d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Verify Group -> Verified",
-              "targetStep": "/api/3/workflow_steps/f337d97b-a517-5162-b8d9-0f7c2b4101f7",
-              "sourceStep": "/api/3/workflow_steps/3183baae-6609-511e-84b8-8d192e245a8e",
+              "targetStep": "/api/3/workflow_steps/b939f2da-a652-50ce-8b54-1c3eab4b3e59",
+              "sourceStep": "/api/3/workflow_steps/a866761f-8620-52a4-b675-a9a584887cc8",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "563714c2-7a72-5fd9-884c-bc085b42c4b8"
+              "uuid": "3c11d547-f90f-5e02-9382-e646d609fb99"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Verified -> Set Outcome",
-              "targetStep": "/api/3/workflow_steps/31b59e52-7bb7-5953-8b42-c19a87c8a3f5",
-              "sourceStep": "/api/3/workflow_steps/f337d97b-a517-5162-b8d9-0f7c2b4101f7",
+              "targetStep": "/api/3/workflow_steps/96b9f9d4-1a35-56df-93a1-3f7b784dbdd0",
+              "sourceStep": "/api/3/workflow_steps/b939f2da-a652-50ce-8b54-1c3eab4b3e59",
               "label": "Address is in the group",
               "isExecuted": false,
               "group": null,
-              "uuid": "27521828-f240-5e13-8348-785a63ab765b"
+              "uuid": "415bc41d-e4c6-5560-b278-6a0ac7b3828c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Verified -> Mark Verify Failed",
-              "targetStep": "/api/3/workflow_steps/33b39284-c4b7-543c-848f-3b1c90d980c6",
-              "sourceStep": "/api/3/workflow_steps/f337d97b-a517-5162-b8d9-0f7c2b4101f7",
+              "targetStep": "/api/3/workflow_steps/4b2304bd-6e07-5b62-baac-8ab0d01b9834",
+              "sourceStep": "/api/3/workflow_steps/b939f2da-a652-50ce-8b54-1c3eab4b3e59",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "3732d2d8-fee5-5fc4-9435-4c4b4a914ba5"
+              "uuid": "9e282b18-6928-5fd2-b798-091467cf842f"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "8ae298fc-ee14-5387-a8cd-87431bffb3be",
+          "uuid": "5e4f38fc-ca09-59fe-86eb-9703fdb76ac2",
           "owners": [],
           "isPrivate": false
         },
@@ -433,10 +437,10 @@
             "ip_group_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795970871,
-          "collection": "/api/3/workflow_collections/872b83ca-9b28-5752-81e0-c917657bfdad",
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/884997bd-acfe-51b5-9084-6388f9479c08",
+          "triggerStep": "/api/3/workflow_steps/0f782025-0b7c-550d-8d24-a7279800e778",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -447,12 +451,16 @@
                   {
                     "name": "ip_address",
                     "type": "string",
-                    "label": "IP Address or CIDR"
+                    "label": "IP Address or CIDR",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "ip_group_name",
                     "type": "string",
-                    "label": "IP Group Name"
+                    "label": "IP Group Name",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Roll Back Attacker IP Block",
@@ -493,7 +501,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "884997bd-acfe-51b5-9084-6388f9479c08"
+              "uuid": "0f782025-0b7c-550d-8d24-a7279800e778"
             },
             {
               "@type": "WorkflowStep",
@@ -508,7 +516,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "43e797c4-8698-5e28-b459-a537f6c484d6"
+              "uuid": "c9678989-bb93-5a02-bb31-83c6d1b9c902"
             },
             {
               "@type": "WorkflowStep",
@@ -524,7 +532,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"ip_group_name\": \"ipg-example\",\n    \"changed\": true,\n    \"added\": [],\n    \"already_present\": [],\n    \"removed\": [\n      \"203.0.113.210\"\n    ],\n    \"not_present\": [],\n    \"ip_addresses\": [\n      \"203.0.113.200\"\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"unblock_ip\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Unblock IP",
                 "step_variables": [],
@@ -535,7 +543,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "7e44def5-485f-5872-99ab-4227922efb4f"
+              "uuid": "63a578c4-6fab-5d46-979c-5bb4cdc947e0"
             },
             {
               "@type": "WorkflowStep",
@@ -546,19 +554,19 @@
                   {
                     "option": "Removed",
                     "condition": "{{ vars.steps.Unblock_IP.data.changed | default(false, true) | string | lower == 'true' }}",
-                    "step_iri": "/api/3/workflow_steps/fa0cdc33-d959-5140-a210-ab2e2da739c6",
+                    "step_iri": "/api/3/workflow_steps/434c98c6-7c5e-59a6-96ec-7e8401cae116",
                     "step_name": "Mark Unblocked"
                   },
                   {
                     "option": "Already clear",
                     "condition": "{{ (vars.steps.Unblock_IP.data.not_present | default([], true) | length) > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/579b71ec-b699-5c84-9fd3-d9122f359b56",
+                    "step_iri": "/api/3/workflow_steps/bb58185c-2126-5aa3-ba0a-40cc0f7ebed7",
                     "step_name": "Mark Already Clear"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/5a624ec2-b0cd-5653-ba94-356dbd97fd2d",
+                    "step_iri": "/api/3/workflow_steps/17d5e661-62f7-5193-bfeb-df46c4fc6d2d",
                     "step_name": "Mark Unblock Failed"
                   }
                 ]
@@ -568,7 +576,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "dee4d001-7d52-53c1-842b-330387a13e90"
+              "uuid": "135854d1-cfd0-507b-8164-ed413488537e"
             },
             {
               "@type": "WorkflowStep",
@@ -582,7 +590,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "fa0cdc33-d959-5140-a210-ab2e2da739c6"
+              "uuid": "434c98c6-7c5e-59a6-96ec-7e8401cae116"
             },
             {
               "@type": "WorkflowStep",
@@ -596,7 +604,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "579b71ec-b699-5c84-9fd3-d9122f359b56"
+              "uuid": "bb58185c-2126-5aa3-ba0a-40cc0f7ebed7"
             },
             {
               "@type": "WorkflowStep",
@@ -610,7 +618,7 @@
               "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "5a624ec2-b0cd-5653-ba94-356dbd97fd2d"
+              "uuid": "17d5e661-62f7-5193-bfeb-df46c4fc6d2d"
             },
             {
               "@type": "WorkflowStep",
@@ -625,7 +633,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"name\": \"ipg-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"ipAddresses\": [\n        \"203.0.113.200\"\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_ip_group\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall IP Group",
                 "step_variables": [],
@@ -636,7 +644,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "af44228f-46f0-5a44-86c6-a8d15759dc62"
+              "uuid": "6b5ca2e0-e50a-51dc-bcc2-117c093977c2"
             },
             {
               "@type": "WorkflowStep",
@@ -647,13 +655,13 @@
                   {
                     "option": "Address is gone from the group",
                     "condition": "{{ vars.ip not in (vars.steps.Verify_Group.data.properties.ipAddresses | default([], true)) }}",
-                    "step_iri": "/api/3/workflow_steps/4904746d-1ee3-5c50-84c9-cee1ff33a245",
+                    "step_iri": "/api/3/workflow_steps/30772a4b-a18d-5bb6-a318-6c3545d76b9a",
                     "step_name": "Set Outcome"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/8be0a04d-e992-5992-84a3-36efa4915c5e",
+                    "step_iri": "/api/3/workflow_steps/8bf05f83-bb8b-5c44-a8fd-b0ebf474b933",
                     "step_name": "Mark Verify Failed"
                   }
                 ]
@@ -663,7 +671,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "fbc24c3c-6b92-5342-87b8-fe4432ad1ccb"
+              "uuid": "7e733117-b621-555c-b361-aaaf6b7511c2"
             },
             {
               "@type": "WorkflowStep",
@@ -677,7 +685,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "4904746d-1ee3-5c50-84c9-cee1ff33a245"
+              "uuid": "30772a4b-a18d-5bb6-a318-6c3545d76b9a"
             },
             {
               "@type": "WorkflowStep",
@@ -691,126 +699,126 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "8be0a04d-e992-5992-84a3-36efa4915c5e"
+              "uuid": "8bf05f83-bb8b-5c44-a8fd-b0ebf474b933"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/43e797c4-8698-5e28-b459-a537f6c484d6",
-              "sourceStep": "/api/3/workflow_steps/884997bd-acfe-51b5-9084-6388f9479c08",
+              "targetStep": "/api/3/workflow_steps/c9678989-bb93-5a02-bb31-83c6d1b9c902",
+              "sourceStep": "/api/3/workflow_steps/0f782025-0b7c-550d-8d24-a7279800e778",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "aef74161-fc18-5e2c-a2e4-9e51addf0759"
+              "uuid": "b6802d73-4dcf-5ef6-bd40-3f541757d3b7"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> Unblock IP",
-              "targetStep": "/api/3/workflow_steps/7e44def5-485f-5872-99ab-4227922efb4f",
-              "sourceStep": "/api/3/workflow_steps/43e797c4-8698-5e28-b459-a537f6c484d6",
+              "targetStep": "/api/3/workflow_steps/63a578c4-6fab-5d46-979c-5bb4cdc947e0",
+              "sourceStep": "/api/3/workflow_steps/c9678989-bb93-5a02-bb31-83c6d1b9c902",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "c8a587de-abbc-54f8-8061-3f0b01489789"
+              "uuid": "39964ec9-ade0-5a44-b951-025efacb5602"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Unblock IP -> Unblock Outcome",
-              "targetStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
-              "sourceStep": "/api/3/workflow_steps/7e44def5-485f-5872-99ab-4227922efb4f",
+              "targetStep": "/api/3/workflow_steps/135854d1-cfd0-507b-8164-ed413488537e",
+              "sourceStep": "/api/3/workflow_steps/63a578c4-6fab-5d46-979c-5bb4cdc947e0",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "79b10f6f-49d2-551a-a6ef-67ea335f313e"
+              "uuid": "7c04695b-5c2e-5d6e-9b3f-3cae4ed29900"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Unblock Outcome -> Mark Unblocked",
-              "targetStep": "/api/3/workflow_steps/fa0cdc33-d959-5140-a210-ab2e2da739c6",
-              "sourceStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "targetStep": "/api/3/workflow_steps/434c98c6-7c5e-59a6-96ec-7e8401cae116",
+              "sourceStep": "/api/3/workflow_steps/135854d1-cfd0-507b-8164-ed413488537e",
               "label": "Removed",
               "isExecuted": false,
               "group": null,
-              "uuid": "d94e3e9c-1fe2-5c9a-9e6c-4f6b69b30c99"
+              "uuid": "aaf3dacb-fa5b-5262-b8a7-09e1325024ca"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Unblock Outcome -> Mark Already Clear",
-              "targetStep": "/api/3/workflow_steps/579b71ec-b699-5c84-9fd3-d9122f359b56",
-              "sourceStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "targetStep": "/api/3/workflow_steps/bb58185c-2126-5aa3-ba0a-40cc0f7ebed7",
+              "sourceStep": "/api/3/workflow_steps/135854d1-cfd0-507b-8164-ed413488537e",
               "label": "Already clear",
               "isExecuted": false,
               "group": null,
-              "uuid": "090cd398-50c2-538a-8106-5f53565d0442"
+              "uuid": "3e88fd59-9aa6-539f-bd50-3ede76821062"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Unblock Outcome -> Mark Unblock Failed",
-              "targetStep": "/api/3/workflow_steps/5a624ec2-b0cd-5653-ba94-356dbd97fd2d",
-              "sourceStep": "/api/3/workflow_steps/dee4d001-7d52-53c1-842b-330387a13e90",
+              "targetStep": "/api/3/workflow_steps/17d5e661-62f7-5193-bfeb-df46c4fc6d2d",
+              "sourceStep": "/api/3/workflow_steps/135854d1-cfd0-507b-8164-ed413488537e",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "c7885f00-bb54-5a7f-a253-b1cbf6f57bd0"
+              "uuid": "2f713613-5128-5a78-bc83-99db6c2cb436"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Unblocked -> Verify Group",
-              "targetStep": "/api/3/workflow_steps/af44228f-46f0-5a44-86c6-a8d15759dc62",
-              "sourceStep": "/api/3/workflow_steps/fa0cdc33-d959-5140-a210-ab2e2da739c6",
+              "targetStep": "/api/3/workflow_steps/6b5ca2e0-e50a-51dc-bcc2-117c093977c2",
+              "sourceStep": "/api/3/workflow_steps/434c98c6-7c5e-59a6-96ec-7e8401cae116",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "85d79a1c-329d-5041-9065-76103a6e99d9"
+              "uuid": "63d21ee6-9146-5a6b-98f9-69965cf07a2e"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Already Clear -> Verify Group",
-              "targetStep": "/api/3/workflow_steps/af44228f-46f0-5a44-86c6-a8d15759dc62",
-              "sourceStep": "/api/3/workflow_steps/579b71ec-b699-5c84-9fd3-d9122f359b56",
+              "targetStep": "/api/3/workflow_steps/6b5ca2e0-e50a-51dc-bcc2-117c093977c2",
+              "sourceStep": "/api/3/workflow_steps/bb58185c-2126-5aa3-ba0a-40cc0f7ebed7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "af47a3b8-76a2-54c8-969b-c8c84722a610"
+              "uuid": "5a592bba-4d53-5f41-90c0-192794233b8c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Verify Group -> Verified",
-              "targetStep": "/api/3/workflow_steps/fbc24c3c-6b92-5342-87b8-fe4432ad1ccb",
-              "sourceStep": "/api/3/workflow_steps/af44228f-46f0-5a44-86c6-a8d15759dc62",
+              "targetStep": "/api/3/workflow_steps/7e733117-b621-555c-b361-aaaf6b7511c2",
+              "sourceStep": "/api/3/workflow_steps/6b5ca2e0-e50a-51dc-bcc2-117c093977c2",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "113072c7-f33c-5a53-84a2-e0806561162d"
+              "uuid": "0dbf3548-2bc3-5966-a977-dba8d445ab48"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Verified -> Set Outcome",
-              "targetStep": "/api/3/workflow_steps/4904746d-1ee3-5c50-84c9-cee1ff33a245",
-              "sourceStep": "/api/3/workflow_steps/fbc24c3c-6b92-5342-87b8-fe4432ad1ccb",
+              "targetStep": "/api/3/workflow_steps/30772a4b-a18d-5bb6-a318-6c3545d76b9a",
+              "sourceStep": "/api/3/workflow_steps/7e733117-b621-555c-b361-aaaf6b7511c2",
               "label": "Address is gone from the group",
               "isExecuted": false,
               "group": null,
-              "uuid": "df78e739-fbf1-5f29-bdb1-3a2207a86a33"
+              "uuid": "559aea73-ae59-5035-a7e1-85771176768c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Verified -> Mark Verify Failed",
-              "targetStep": "/api/3/workflow_steps/8be0a04d-e992-5992-84a3-36efa4915c5e",
-              "sourceStep": "/api/3/workflow_steps/fbc24c3c-6b92-5342-87b8-fe4432ad1ccb",
+              "targetStep": "/api/3/workflow_steps/8bf05f83-bb8b-5c44-a8fd-b0ebf474b933",
+              "sourceStep": "/api/3/workflow_steps/7e733117-b621-555c-b361-aaaf6b7511c2",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "c6062a91-8d16-5ea4-b7df-77b8d91612c5"
+              "uuid": "76ed9938-3272-5ab8-a7f2-1c6b4fcc1243"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "ae4a3526-c489-526c-880b-1f31db2a82a3",
+          "uuid": "e112bbfe-71e3-5c15-91d3-33f091653269",
           "owners": [],
           "isPrivate": false
         },
@@ -829,10 +837,10 @@
             "firewall_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795970871,
-          "collection": "/api/3/workflow_collections/872b83ca-9b28-5752-81e0-c917657bfdad",
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/6df70c3e-bcc2-55d3-a826-0fb5e6811197",
+          "triggerStep": "/api/3/workflow_steps/c7dd77c4-2a00-5505-b59d-71270ae122f8",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -843,7 +851,9 @@
                   {
                     "name": "firewall_name",
                     "type": "string",
-                    "label": "Firewall Name"
+                    "label": "Firewall Name",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Inspect Azure Firewall",
@@ -883,7 +893,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "6df70c3e-bcc2-55d3-a826-0fb5e6811197"
+              "uuid": "c7dd77c4-2a00-5505-b59d-71270ae122f8"
             },
             {
               "@type": "WorkflowStep",
@@ -897,7 +907,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "f5802fb4-8320-52c3-8e4e-7ac578e5bc9e"
+              "uuid": "40f04c28-932e-5f13-8bae-4f464228e245"
             },
             {
               "@type": "WorkflowStep",
@@ -912,7 +922,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"name\": \"afw-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"provisioningState\": \"Succeeded\"\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_firewall\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall",
                 "step_variables": [],
@@ -923,7 +933,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "8fdfea39-9105-590c-a25f-013f432b99cc"
+              "uuid": "d9ef6f82-539e-58e8-b801-036dc9937b17"
             },
             {
               "@type": "WorkflowStep",
@@ -934,19 +944,19 @@
                   {
                     "option": "Provisioned and ready",
                     "condition": "{{ vars.steps.Get_Firewall.data.properties.provisioningState | default('', true) == 'Succeeded' }}",
-                    "step_iri": "/api/3/workflow_steps/31040fbe-73f7-553d-879e-aa2e62295e98",
+                    "step_iri": "/api/3/workflow_steps/b9273580-499d-586d-82dc-f7fa74b29337",
                     "step_name": "Mark Healthy"
                   },
                   {
                     "option": "Read but not ready",
                     "condition": "{{ vars.steps.Get_Firewall.data.properties.provisioningState | default('', true) != '' }}",
-                    "step_iri": "/api/3/workflow_steps/841c3183-eab7-53c1-8910-6db2318d1d72",
+                    "step_iri": "/api/3/workflow_steps/19587416-f4af-5cb3-8d55-ee72e8044531",
                     "step_name": "Mark Not Ready"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/7b5d0c15-20c7-5487-ae7f-1bd0163e23ee",
+                    "step_iri": "/api/3/workflow_steps/ab3198ab-2f4d-5820-9d5a-daca99149db0",
                     "step_name": "Mark Not Found"
                   }
                 ]
@@ -956,7 +966,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "c857c88e-62fa-5bcf-a792-a1f5b057641c"
+              "uuid": "d807a62a-c32e-57bc-b263-9d51cd411baf"
             },
             {
               "@type": "WorkflowStep",
@@ -970,7 +980,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "31040fbe-73f7-553d-879e-aa2e62295e98"
+              "uuid": "b9273580-499d-586d-82dc-f7fa74b29337"
             },
             {
               "@type": "WorkflowStep",
@@ -984,7 +994,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "841c3183-eab7-53c1-8910-6db2318d1d72"
+              "uuid": "19587416-f4af-5cb3-8d55-ee72e8044531"
             },
             {
               "@type": "WorkflowStep",
@@ -998,76 +1008,2766 @@
               "left": "880",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "7b5d0c15-20c7-5487-ae7f-1bd0163e23ee"
+              "uuid": "ab3198ab-2f4d-5820-9d5a-daca99149db0"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/f5802fb4-8320-52c3-8e4e-7ac578e5bc9e",
-              "sourceStep": "/api/3/workflow_steps/6df70c3e-bcc2-55d3-a826-0fb5e6811197",
+              "targetStep": "/api/3/workflow_steps/40f04c28-932e-5f13-8bae-4f464228e245",
+              "sourceStep": "/api/3/workflow_steps/c7dd77c4-2a00-5505-b59d-71270ae122f8",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "7074c83b-b777-5819-baa8-593fd906f396"
+              "uuid": "401efccb-510c-5979-a3bc-efaa8ffcd936"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> Get Firewall",
-              "targetStep": "/api/3/workflow_steps/8fdfea39-9105-590c-a25f-013f432b99cc",
-              "sourceStep": "/api/3/workflow_steps/f5802fb4-8320-52c3-8e4e-7ac578e5bc9e",
+              "targetStep": "/api/3/workflow_steps/d9ef6f82-539e-58e8-b801-036dc9937b17",
+              "sourceStep": "/api/3/workflow_steps/40f04c28-932e-5f13-8bae-4f464228e245",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "959f4110-17ee-5e1f-ab63-739a44b94cfd"
+              "uuid": "a9cf1e0c-28e1-5291-8a6f-77fe3e98868e"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Get Firewall -> Firewall State",
-              "targetStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
-              "sourceStep": "/api/3/workflow_steps/8fdfea39-9105-590c-a25f-013f432b99cc",
+              "targetStep": "/api/3/workflow_steps/d807a62a-c32e-57bc-b263-9d51cd411baf",
+              "sourceStep": "/api/3/workflow_steps/d9ef6f82-539e-58e8-b801-036dc9937b17",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "06f9f17a-90cb-575c-9269-d3dc2615f156"
+              "uuid": "b3505d8e-5717-51f6-8e24-1e251af4374b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Firewall State -> Mark Healthy",
-              "targetStep": "/api/3/workflow_steps/31040fbe-73f7-553d-879e-aa2e62295e98",
-              "sourceStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "targetStep": "/api/3/workflow_steps/b9273580-499d-586d-82dc-f7fa74b29337",
+              "sourceStep": "/api/3/workflow_steps/d807a62a-c32e-57bc-b263-9d51cd411baf",
               "label": "Provisioned and ready",
               "isExecuted": false,
               "group": null,
-              "uuid": "9593d590-92bb-5854-a9a2-0fea81f26a58"
+              "uuid": "35058cd1-e341-5cf9-bac5-eb2c01fafe23"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Firewall State -> Mark Not Ready",
-              "targetStep": "/api/3/workflow_steps/841c3183-eab7-53c1-8910-6db2318d1d72",
-              "sourceStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "targetStep": "/api/3/workflow_steps/19587416-f4af-5cb3-8d55-ee72e8044531",
+              "sourceStep": "/api/3/workflow_steps/d807a62a-c32e-57bc-b263-9d51cd411baf",
               "label": "Read but not ready",
               "isExecuted": false,
               "group": null,
-              "uuid": "020cb168-fb6e-5567-b805-d450aab8b8e8"
+              "uuid": "308d45f7-48b1-536d-a090-5610a189de57"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Firewall State -> Mark Not Found",
-              "targetStep": "/api/3/workflow_steps/7b5d0c15-20c7-5487-ae7f-1bd0163e23ee",
-              "sourceStep": "/api/3/workflow_steps/c857c88e-62fa-5bcf-a792-a1f5b057641c",
+              "targetStep": "/api/3/workflow_steps/ab3198ab-2f4d-5820-9d5a-daca99149db0",
+              "sourceStep": "/api/3/workflow_steps/d807a62a-c32e-57bc-b263-9d51cd411baf",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "e9364ef3-5ab8-5a75-a6ad-f62248c7a987"
+              "uuid": "37250cd6-8755-5de3-9263-135afc11b95e"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "e7e91210-07f7-5a01-900a-bf208913b35d",
+          "uuid": "c216f53d-1060-5938-9c7f-37f383daf72f",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Delete Firewall",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Firewall operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3e2c169a-a960-5cf1-ab7c-a3ba7da588da",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_name",
+                    "type": "string",
+                    "label": "Firewall Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Delete Firewall",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "f15b55e9-86d2-57ae-81ff-5a59e7b29f56",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_name": "{{vars.request.data[\"firewall_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3e2c169a-a960-5cf1-ab7c-a3ba7da588da"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "delete_firewall",
+                "params": {
+                  "firewall_name": "{{ vars.input.params.firewall_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Delete Firewall",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2ee4e726-30b1-56ec-a37f-1e8bc77f9c59"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Firewall result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "c6988887-3762-51b7-8b88-c39cef023a76"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cd2376ae-0780-5c91-a025-2f54e03b5669"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/2ee4e726-30b1-56ec-a37f-1e8bc77f9c59",
+              "sourceStep": "/api/3/workflow_steps/3e2c169a-a960-5cf1-ab7c-a3ba7da588da",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e5f14af3-58b8-52bd-a785-e9045a85d189"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/c6988887-3762-51b7-8b88-c39cef023a76",
+              "sourceStep": "/api/3/workflow_steps/2ee4e726-30b1-56ec-a37f-1e8bc77f9c59",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "25bb8ab5-8694-585b-a72a-2982d06b9eb5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/cd2376ae-0780-5c91-a025-2f54e03b5669",
+              "sourceStep": "/api/3/workflow_steps/c6988887-3762-51b7-8b88-c39cef023a76",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "744c60c6-4b01-57b2-ba47-c09b62f53cb4"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "3b2bafb5-516e-5512-a01f-e15f9ec5a9b6",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Update Firewall Tags",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Update Firewall Tags operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_name, tags. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_name",
+            "tags"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/71126e10-f115-5fbf-ae0d-1ef5aca6a7fc",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_name",
+                    "type": "string",
+                    "label": "Firewall Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "tags",
+                    "type": "string",
+                    "label": "Tags",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Update Firewall Tags",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "dacff5b6-7f12-5659-b351-8c37f72191f1",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_name": "{{vars.request.data[\"firewall_name\"]}}",
+                      "tags": "{{vars.request.data[\"tags\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "71126e10-f115-5fbf-ae0d-1ef5aca6a7fc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "update_firewall_tags",
+                "params": {
+                  "firewall_name": "{{ vars.input.params.firewall_name }}",
+                  "tags": "{{ vars.input.params.tags }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Update Firewall Tags",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "66078e75-b05f-5252-a78c-13f487558c0b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Update Firewall Tags result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "1abd39ee-0f25-5e41-aebb-f5dd136f4bec"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "dcae3d1d-c6df-523f-b0d5-139ebcf44b67"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/66078e75-b05f-5252-a78c-13f487558c0b",
+              "sourceStep": "/api/3/workflow_steps/71126e10-f115-5fbf-ae0d-1ef5aca6a7fc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d8b7a5d9-6cfb-56eb-ad51-de73d7b5bcbf"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/1abd39ee-0f25-5e41-aebb-f5dd136f4bec",
+              "sourceStep": "/api/3/workflow_steps/66078e75-b05f-5252-a78c-13f487558c0b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7c9bc585-a5ff-584d-9055-91602de0fa69"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/dcae3d1d-c6df-523f-b0d5-139ebcf44b67",
+              "sourceStep": "/api/3/workflow_steps/1abd39ee-0f25-5e41-aebb-f5dd136f4bec",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "14636ecf-90b4-5a02-a0d0-a50c6bc579ec"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "b20ea610-af9d-5c94-8bff-004094b36b9b",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: List Learned Prefixes",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List Learned Prefixes operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/781b508f-5003-55d4-a71b-d74b5ce678d0",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_name",
+                    "type": "string",
+                    "label": "Firewall Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: List Learned Prefixes",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "34b19129-cc14-5a51-9210-24360051977a",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_name": "{{vars.request.data[\"firewall_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "781b508f-5003-55d4-a71b-d74b5ce678d0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "list_learned_prefixes",
+                "params": {
+                  "firewall_name": "{{ vars.input.params.firewall_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "List Learned Prefixes",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f961a4b6-3854-5997-a8d2-f8d5f585ac09"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List Learned Prefixes result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "036f8944-33e7-5d0e-a1bb-45fc4bccbcd6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a5d5da71-a4f5-544d-be22-8530c79de6be"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/f961a4b6-3854-5997-a8d2-f8d5f585ac09",
+              "sourceStep": "/api/3/workflow_steps/781b508f-5003-55d4-a71b-d74b5ce678d0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "985c326e-e0fa-5830-8180-17855a81ec8f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/036f8944-33e7-5d0e-a1bb-45fc4bccbcd6",
+              "sourceStep": "/api/3/workflow_steps/f961a4b6-3854-5997-a8d2-f8d5f585ac09",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "79fdada9-a4d4-5af1-97b7-33df7adabf32"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/a5d5da71-a4f5-544d-be22-8530c79de6be",
+              "sourceStep": "/api/3/workflow_steps/036f8944-33e7-5d0e-a1bb-45fc4bccbcd6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "598aa3f9-fe79-5aa5-b19e-fc8ba6a7ce87"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "6182d11d-8550-5f6f-aa66-a2c75c5ff665",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get Firewalls List",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Firewalls List operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: fetch_using. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "fetch_using"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/13099919-c489-51ac-9d5d-40f0454e671e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "fetch_using",
+                    "type": "string",
+                    "label": "Scope",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get Firewalls List",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "7c984e96-5783-544f-a4fd-950520a1900c",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "fetch_using": "{{vars.request.data[\"fetch_using\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "13099919-c489-51ac-9d5d-40f0454e671e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_firewalls_list",
+                "params": {
+                  "fetch_using": "{{ vars.input.params.fetch_using }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewalls List",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c723600a-4f78-5a89-8081-3888683cec69"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Firewalls List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ec05bfea-2c0a-55be-8eb0-bc3b8af56da7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "93ab866e-c41d-5a03-9c4e-de44c4df261b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/c723600a-4f78-5a89-8081-3888683cec69",
+              "sourceStep": "/api/3/workflow_steps/13099919-c489-51ac-9d5d-40f0454e671e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e8df5249-7ac8-508c-921f-42e86c98c0f6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/ec05bfea-2c0a-55be-8eb0-bc3b8af56da7",
+              "sourceStep": "/api/3/workflow_steps/c723600a-4f78-5a89-8081-3888683cec69",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f2f09dc7-5d9a-5a3c-a05d-fc7690e765c4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/93ab866e-c41d-5a03-9c4e-de44c4df261b",
+              "sourceStep": "/api/3/workflow_steps/ec05bfea-2c0a-55be-8eb0-bc3b8af56da7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "768fb358-1820-59c0-9e2c-65a2c6e6b694"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "4f12629b-4eae-507c-ad15-5dc6b9b428b5",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get Firewall Policy",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Firewall Policy operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_policy_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_policy_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/a7279612-c8cf-5749-8221-f00e8767f04d",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_policy_name",
+                    "type": "string",
+                    "label": "Firewall Policy Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get Firewall Policy",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "e8cf9148-c93d-598d-9706-dd2e5f53494c",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_policy_name": "{{vars.request.data[\"firewall_policy_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "a7279612-c8cf-5749-8221-f00e8767f04d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_firewall_policy",
+                "params": {
+                  "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall Policy",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e566ae44-970a-58cb-b8ec-9413c61cff28"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Firewall Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "605610ee-a076-59f4-996e-7375ad3afcdc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9bdead9b-be0f-54f1-8d8a-8ec932ad461f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/e566ae44-970a-58cb-b8ec-9413c61cff28",
+              "sourceStep": "/api/3/workflow_steps/a7279612-c8cf-5749-8221-f00e8767f04d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "93e566cd-ae89-58c8-a005-4c6ee1f13511"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/605610ee-a076-59f4-996e-7375ad3afcdc",
+              "sourceStep": "/api/3/workflow_steps/e566ae44-970a-58cb-b8ec-9413c61cff28",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cb33a317-3271-576d-9397-693736168c51"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/9bdead9b-be0f-54f1-8d8a-8ec932ad461f",
+              "sourceStep": "/api/3/workflow_steps/605610ee-a076-59f4-996e-7375ad3afcdc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "daab5e99-2c3b-5e8c-b940-2ea7c96bb6f3"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "550ec7db-e459-58f6-9059-496ec4e2a5a1",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Delete Firewall Policy",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Firewall Policy operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_policy_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_policy_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/bba76e23-8d1e-5f53-89d9-2817e0e02185",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_policy_name",
+                    "type": "string",
+                    "label": "Firewall Policy Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Delete Firewall Policy",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "1da9a8d2-7275-503e-af88-d2650a3be181",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_policy_name": "{{vars.request.data[\"firewall_policy_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "bba76e23-8d1e-5f53-89d9-2817e0e02185"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "delete_firewall_policy",
+                "params": {
+                  "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Delete Firewall Policy",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "f9e17214-6516-577f-a08c-f997d418432e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Firewall Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "75d39b6a-8114-5fbc-9539-ac7fbba7706d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "24ebb8e5-693f-53f2-957c-0bc4ccb4fde4"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/f9e17214-6516-577f-a08c-f997d418432e",
+              "sourceStep": "/api/3/workflow_steps/bba76e23-8d1e-5f53-89d9-2817e0e02185",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "165b6632-e082-56db-8b68-eb83797370be"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/75d39b6a-8114-5fbc-9539-ac7fbba7706d",
+              "sourceStep": "/api/3/workflow_steps/f9e17214-6516-577f-a08c-f997d418432e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1d3f313c-7d42-5be9-b422-18b9ff2da9b0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/24ebb8e5-693f-53f2-957c-0bc4ccb4fde4",
+              "sourceStep": "/api/3/workflow_steps/75d39b6a-8114-5fbc-9539-ac7fbba7706d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "65782706-c805-51df-8d14-58b842d83471"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a1c31a44-a59d-535e-9431-0ba570fd6560",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Update Firewall Policy Tags",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Update Firewall Policy Tags operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_policy_name, tags. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_policy_name",
+            "tags"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/895ca7b3-dd05-523b-a646-cdc6abec398b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_policy_name",
+                    "type": "string",
+                    "label": "Firewall Policy Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "tags",
+                    "type": "string",
+                    "label": "Tags",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Update Firewall Policy Tags",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "050e2271-7c35-5fb2-a740-756e21f013d7",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_policy_name": "{{vars.request.data[\"firewall_policy_name\"]}}",
+                      "tags": "{{vars.request.data[\"tags\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "895ca7b3-dd05-523b-a646-cdc6abec398b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "update_firewall_policy_tags",
+                "params": {
+                  "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}",
+                  "tags": "{{ vars.input.params.tags }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Update Firewall Policy Tags",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ce4a829b-3ae0-505b-9baa-669f841ba7c3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Update Firewall Policy Tags result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "36fa2817-0b62-51f8-8330-4d40ab3bf5f5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5608d86c-a67e-5eee-bd95-e82220f48f47"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/ce4a829b-3ae0-505b-9baa-669f841ba7c3",
+              "sourceStep": "/api/3/workflow_steps/895ca7b3-dd05-523b-a646-cdc6abec398b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5ce29dd9-0bc7-5d6b-a75c-68d5a8b20a35"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/36fa2817-0b62-51f8-8330-4d40ab3bf5f5",
+              "sourceStep": "/api/3/workflow_steps/ce4a829b-3ae0-505b-9baa-669f841ba7c3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e1fb9575-ae12-5c74-a4f5-ad0a3f5c4c59"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/5608d86c-a67e-5eee-bd95-e82220f48f47",
+              "sourceStep": "/api/3/workflow_steps/36fa2817-0b62-51f8-8330-4d40ab3bf5f5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "246e2dbb-b90f-5b35-8c74-1458823e1db1"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "367dce2f-dda3-571d-aef1-b17051384873",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get Firewall Policies List",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Firewall Policies List operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: fetch_using. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "fetch_using"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c709aeb7-fc3d-5e70-921c-840e74db2e1d",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "fetch_using",
+                    "type": "string",
+                    "label": "Scope",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get Firewall Policies List",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "ab4dac6f-822e-5c9f-a3ff-197e24547ce0",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "fetch_using": "{{vars.request.data[\"fetch_using\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c709aeb7-fc3d-5e70-921c-840e74db2e1d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_firewall_policies",
+                "params": {
+                  "fetch_using": "{{ vars.input.params.fetch_using }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall Policies List",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1064a327-139d-5d09-a5c3-aa22a1c1424c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Firewall Policies List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "83558ca7-01db-5a28-ab7c-18a85b075cc0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ca02975b-01bf-5dd6-8135-bfa62619c3c7"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/1064a327-139d-5d09-a5c3-aa22a1c1424c",
+              "sourceStep": "/api/3/workflow_steps/c709aeb7-fc3d-5e70-921c-840e74db2e1d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "45f9a465-8a35-5ec0-8aef-05ca91824bfa"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/83558ca7-01db-5a28-ab7c-18a85b075cc0",
+              "sourceStep": "/api/3/workflow_steps/1064a327-139d-5d09-a5c3-aa22a1c1424c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b0b21913-6bee-551b-9e5a-3f485fd1935e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/ca02975b-01bf-5dd6-8135-bfa62619c3c7",
+              "sourceStep": "/api/3/workflow_steps/83558ca7-01db-5a28-ab7c-18a85b075cc0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "09a7ea3a-2361-562b-97d3-a0ba05dee5e3"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "3d3fec49-ce76-5364-b18b-b5293f563b79",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get Firewall Policy Rule Collection Group",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Firewall Policy Rule Collection Group operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_policy_name, rule_collection_group_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_policy_name",
+            "rule_collection_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/aa24deec-e2ce-5c8d-bb0c-6263a84f8f9e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_policy_name",
+                    "type": "string",
+                    "label": "Firewall Policy Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "rule_collection_group_name",
+                    "type": "string",
+                    "label": "Rule Collection Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get Firewall Policy Rule Collection Group",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "9dbb0318-8e95-5de3-a719-7e21e79b693e",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_policy_name": "{{vars.request.data[\"firewall_policy_name\"]}}",
+                      "rule_collection_group_name": "{{vars.request.data[\"rule_collection_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "aa24deec-e2ce-5c8d-bb0c-6263a84f8f9e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_firewall_policy_rule_collection",
+                "params": {
+                  "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}",
+                  "rule_collection_group_name": "{{ vars.input.params.rule_collection_group_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall Policy Rule Collection Group",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b553d72b-6843-53bc-ade9-fab9baf7048f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Firewall Policy Rule Collection Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "1cf8dd68-d1bd-5b38-835a-8a8b58d7aaeb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8528f48b-7ff0-59bb-8229-4acc77deb521"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/b553d72b-6843-53bc-ade9-fab9baf7048f",
+              "sourceStep": "/api/3/workflow_steps/aa24deec-e2ce-5c8d-bb0c-6263a84f8f9e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a140d567-467f-5390-b0dd-0d375dba0524"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/1cf8dd68-d1bd-5b38-835a-8a8b58d7aaeb",
+              "sourceStep": "/api/3/workflow_steps/b553d72b-6843-53bc-ade9-fab9baf7048f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0647af7a-cc15-5e35-9123-e6d5da1f2388"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/8528f48b-7ff0-59bb-8229-4acc77deb521",
+              "sourceStep": "/api/3/workflow_steps/1cf8dd68-d1bd-5b38-835a-8a8b58d7aaeb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "57503e29-d59f-5a99-b07d-1780f58f19c8"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "0727b5c8-ae31-597e-8fb3-9eb0df53b811",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Delete Firewall Policy Rule Collection Group",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Firewall Policy Rule Collection Group operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_policy_name, rule_collection_group_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_policy_name",
+            "rule_collection_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/90b19962-45ff-5b7c-8c5f-3d6a661af394",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_policy_name",
+                    "type": "string",
+                    "label": "Firewall Policy Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "rule_collection_group_name",
+                    "type": "string",
+                    "label": "Rule Collection Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Delete Firewall Policy Rule Collection Group",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "36460c35-4cd4-5f06-9628-612fd2c2afbb",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_policy_name": "{{vars.request.data[\"firewall_policy_name\"]}}",
+                      "rule_collection_group_name": "{{vars.request.data[\"rule_collection_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "90b19962-45ff-5b7c-8c5f-3d6a661af394"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "delete_firewall_policy_rule_collection",
+                "params": {
+                  "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}",
+                  "rule_collection_group_name": "{{ vars.input.params.rule_collection_group_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Delete Firewall Policy Rule Collection Group",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3a9d4c0b-71cb-5c3b-810a-19828d8e9ad4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Firewall Policy Rule Collection Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "65d95850-a704-534a-ab01-ce56662b605a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "86930b66-c64c-5af0-a703-8274d6f1e991"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/3a9d4c0b-71cb-5c3b-810a-19828d8e9ad4",
+              "sourceStep": "/api/3/workflow_steps/90b19962-45ff-5b7c-8c5f-3d6a661af394",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "84078d83-78ab-5c0d-a5da-2a8d7b2a7214"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/65d95850-a704-534a-ab01-ce56662b605a",
+              "sourceStep": "/api/3/workflow_steps/3a9d4c0b-71cb-5c3b-810a-19828d8e9ad4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f1f46901-b44b-5544-b72b-a73f9040e151"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/86930b66-c64c-5af0-a703-8274d6f1e991",
+              "sourceStep": "/api/3/workflow_steps/65d95850-a704-534a-ab01-ce56662b605a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0e3883f3-99b9-5ef9-899f-c5bd9f877380"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "10da1f84-c295-54ba-b338-3534809ffd17",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get Firewall Policy Rule Collection Groups List",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Firewall Policy Rule Collection Groups List operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: firewall_policy_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "firewall_policy_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6f3546d8-0ae8-50a8-8853-2e2db44ed601",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "firewall_policy_name",
+                    "type": "string",
+                    "label": "Firewall Policy Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get Firewall Policy Rule Collection Groups List",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "3ba1b051-5791-5b57-8a2c-31dce74c3f63",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "firewall_policy_name": "{{vars.request.data[\"firewall_policy_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6f3546d8-0ae8-50a8-8853-2e2db44ed601"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_firewall_policy_rule_collection_groups",
+                "params": {
+                  "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Firewall Policy Rule Collection Groups List",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "af7a4b55-7249-5201-88eb-5faa8f9fd8f7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Firewall Policy Rule Collection Groups List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "65abbeee-fd6b-5643-9013-1532c90fbe1f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7f69fa45-e397-5d37-b28b-03baa645f788"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/af7a4b55-7249-5201-88eb-5faa8f9fd8f7",
+              "sourceStep": "/api/3/workflow_steps/6f3546d8-0ae8-50a8-8853-2e2db44ed601",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9e55eeb0-e2c2-5a42-a3cd-5e6b42d1e097"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/65abbeee-fd6b-5643-9013-1532c90fbe1f",
+              "sourceStep": "/api/3/workflow_steps/af7a4b55-7249-5201-88eb-5faa8f9fd8f7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d38c828d-ec65-5bfc-88f2-5be094f46f9e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/7f69fa45-e397-5d37-b28b-03baa645f788",
+              "sourceStep": "/api/3/workflow_steps/65abbeee-fd6b-5643-9013-1532c90fbe1f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ecb5fbcb-d7d2-5be3-aaf6-7452713713f1"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "f456626c-cbe7-5337-bac9-fd3e208f1a26",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Delete Firewall IP Group",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Firewall IP Group operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: ip_group_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "ip_group_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/02b2a531-d9f9-58dd-92ce-b8312725124f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "ip_group_name",
+                    "type": "string",
+                    "label": "IP Group Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Delete Firewall IP Group",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "88d39956-2781-5c17-832a-6c426331ada2",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "ip_group_name": "{{vars.request.data[\"ip_group_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "02b2a531-d9f9-58dd-92ce-b8312725124f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "delete_ip_group",
+                "params": {
+                  "ip_group_name": "{{ vars.input.params.ip_group_name }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Delete Firewall IP Group",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a9b65370-6ccf-50b1-af42-96e08b31ed6a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Firewall IP Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "69f6e62e-4820-5871-8335-6bfb71260e4f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "21b91829-9786-5edc-b6c3-f56b61ec84fd"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/a9b65370-6ccf-50b1-af42-96e08b31ed6a",
+              "sourceStep": "/api/3/workflow_steps/02b2a531-d9f9-58dd-92ce-b8312725124f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4d9ebc07-5616-566a-9141-24999157a92a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/69f6e62e-4820-5871-8335-6bfb71260e4f",
+              "sourceStep": "/api/3/workflow_steps/a9b65370-6ccf-50b1-af42-96e08b31ed6a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8e216d61-58ba-52a5-b44f-b24259d5d6d0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/21b91829-9786-5edc-b6c3-f56b61ec84fd",
+              "sourceStep": "/api/3/workflow_steps/69f6e62e-4820-5871-8335-6bfb71260e4f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "dc9fed55-bc62-5b1e-8fab-5dc831c0e363"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "18cd0bc5-747e-5549-9dc4-206b1cdfe050",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get IP Groups List",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get IP Groups List operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: fetch_using. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "fetch_using"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/afd3c865-5261-5375-95c3-e13b7beb9c23",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "fetch_using",
+                    "type": "string",
+                    "label": "Scope",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get IP Groups List",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "7695400d-7633-5993-9e5b-0a25ec3d6b2f",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "fetch_using": "{{vars.request.data[\"fetch_using\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "afd3c865-5261-5375-95c3-e13b7beb9c23"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_all_ip_group",
+                "params": {
+                  "fetch_using": "{{ vars.input.params.fetch_using }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get IP Groups List",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "61af406b-f505-57b5-8591-2ab5400384d4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get IP Groups List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "05aaaf05-ff41-523f-b180-e8bf052696fa"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6342791d-4b2a-5e70-9502-c048cde16f93"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/61af406b-f505-57b5-8591-2ab5400384d4",
+              "sourceStep": "/api/3/workflow_steps/afd3c865-5261-5375-95c3-e13b7beb9c23",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "59212740-6c8a-5bdc-8be2-f30979878aff"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/05aaaf05-ff41-523f-b180-e8bf052696fa",
+              "sourceStep": "/api/3/workflow_steps/61af406b-f505-57b5-8591-2ab5400384d4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5b2f225f-1de3-508f-bb80-536de305e2bc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/6342791d-4b2a-5e70-9502-c048cde16f93",
+              "sourceStep": "/api/3/workflow_steps/05aaaf05-ff41-523f-b180-e8bf052696fa",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "66dcc50a-5294-56ca-9d52-b903b76597c7"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "f015bfdb-c062-50e4-b287-ff1b3e608fbc",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Get Service Tag",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Service Tag operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: location. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "location"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/a553bffa-31c5-5914-b1bf-9616eadd369f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "location",
+                    "type": "string",
+                    "label": "Location",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Get Service Tag",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "6e0fec1b-79fb-5feb-9bf1-ad5200391d43",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "location": "{{vars.request.data[\"location\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "a553bffa-31c5-5914-b1bf-9616eadd369f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "get_service_tag",
+                "params": {
+                  "location": "{{ vars.input.params.location }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Get Service Tag",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "753e62fd-37dc-5279-9f1e-f66a1b21f691"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Service Tag: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "2a94068f-d222-5255-8f80-59362e75aaad"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cbf40e50-5a0c-51c9-b25b-a23d305a1352"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/753e62fd-37dc-5279-9f1e-f66a1b21f691",
+              "sourceStep": "/api/3/workflow_steps/a553bffa-31c5-5914-b1bf-9616eadd369f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1f796336-f85c-538e-b897-d2c249cb848a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/2a94068f-d222-5255-8f80-59362e75aaad",
+              "sourceStep": "/api/3/workflow_steps/753e62fd-37dc-5279-9f1e-f66a1b21f691",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c37c5af8-7fa1-5bf3-9387-570f772807b1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/cbf40e50-5a0c-51c9-b25b-a23d305a1352",
+              "sourceStep": "/api/3/workflow_steps/2a94068f-d222-5255-8f80-59362e75aaad",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "17c0fd5f-f221-5f35-b6c9-a3f6d8b286e1"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "82a000c4-7ca3-584a-9701-4885c6444349",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Firewall v2: Execute API Request",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Execute API Request operation of the Azure Firewall v2 connector and returns a readable summary. Inputs: method, endpoint, params, body, api_version. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "method",
+            "endpoint",
+            "params",
+            "body",
+            "api_version"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796686795,
+          "collection": "/api/3/workflow_collections/f854a0f3-cbcf-54af-90ae-d150679b9977",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b9bb669a-b780-568d-b5dd-49ecea1dbe32",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "method",
+                    "type": "string",
+                    "label": "Method",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "label": "Endpoint",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "params",
+                    "type": "string",
+                    "label": "Query Parameters",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "body",
+                    "type": "string",
+                    "label": "Request Body",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "api_version",
+                    "type": "string",
+                    "label": "API Version",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Firewall v2: Execute API Request",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "15e07b35-dabf-57f7-8b16-d31bac6d2204",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "method": "{{vars.request.data[\"method\"]}}",
+                      "endpoint": "{{vars.request.data[\"endpoint\"]}}",
+                      "params": "{{vars.request.data[\"params\"]}}",
+                      "body": "{{vars.request.data[\"body\"]}}",
+                      "api_version": "{{vars.request.data[\"api_version\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b9bb669a-b780-568d-b5dd-49ecea1dbe32"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-firewall-v2",
+                "operation": "execute_api_request",
+                "params": {
+                  "method": "{{ vars.input.params.method }}",
+                  "endpoint": "{{ vars.input.params.endpoint }}",
+                  "params": "{{ vars.input.params.params }}",
+                  "body": "{{ vars.input.params.body }}",
+                  "api_version": "{{ vars.input.params.api_version }}"
+                },
+                "version": "3.0.2",
+                "name": "Azure Firewall v2",
+                "operationTitle": "Execute API Request",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "17b742c5-e4bf-5b51-bfc7-732679c58e6d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d0393d11-f326-53b0-b9c3-9e35ac7b3c00"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "bc6ccfb5-5e6b-5806-9500-872965e6c243"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/17b742c5-e4bf-5b51-bfc7-732679c58e6d",
+              "sourceStep": "/api/3/workflow_steps/b9bb669a-b780-568d-b5dd-49ecea1dbe32",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2d4e790d-ad7f-570a-acbd-ff8712768722"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/d0393d11-f326-53b0-b9c3-9e35ac7b3c00",
+              "sourceStep": "/api/3/workflow_steps/17b742c5-e4bf-5b51-bfc7-732679c58e6d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fb6a21b4-3f36-50bc-b69b-d35d3d877808"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/bc6ccfb5-5e6b-5806-9500-872965e6c243",
+              "sourceStep": "/api/3/workflow_steps/d0393d11-f326-53b0-b9c3-9e35ac7b3c00",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "90f11437-0d03-59a8-ab1d-bdde5fd70cd6"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "8d77c5f1-dff4-5916-bafa-b26d9e1c689e",
           "owners": [],
           "isPrivate": false
         }

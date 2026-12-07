@@ -18,7 +18,7 @@
 # Live runs need the connector configured with an Entra ID app registration that holds Key Vault
 # Network Contributor scope on the resource group (see README.md, "Setting up a test environment").
 
-collection: Sample - Azure Firewall v2 - 3.0.0
+collection: Sample - Azure Firewall v2 - 3.0.2
 description: >-
   Use-case playbooks for the "Azure Firewall v2" connector: block an attacker IP at the firewall
   (and verify it), roll the block back, and inspect a firewall. Clone these into your own collection
@@ -340,3 +340,544 @@ playbooks:
         type: set_variable
         vars:
           outcome: not_found
+
+  - name: "Azure Firewall v2: Delete Firewall"
+    description: >-
+      Runs the Delete Firewall operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Delete Firewall"
+        inputVariables:
+          - {name: firewall_name, type: string, label: "Firewall Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: delete_firewall
+        params:
+          firewall_name: "{{ vars.input.params.firewall_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Firewall result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Update Firewall Tags"
+    description: >-
+      Runs the Update Firewall Tags operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_name, tags. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_name, tags]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Update Firewall Tags"
+        inputVariables:
+          - {name: firewall_name, type: string, label: "Firewall Name"}
+          - {name: tags, type: string, label: "Tags"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: update_firewall_tags
+        params:
+          firewall_name: "{{ vars.input.params.firewall_name }}"
+          tags: "{{ vars.input.params.tags }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Firewall Tags result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: List Learned Prefixes"
+    description: >-
+      Runs the List Learned Prefixes operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: List Learned Prefixes"
+        inputVariables:
+          - {name: firewall_name, type: string, label: "Firewall Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: list_learned_prefixes
+        params:
+          firewall_name: "{{ vars.input.params.firewall_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List Learned Prefixes result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get Firewalls List"
+    description: >-
+      Runs the Get Firewalls List operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: fetch_using. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [fetch_using]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get Firewalls List"
+        inputVariables:
+          - {name: fetch_using, type: string, label: "Scope"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_firewalls_list
+        params:
+          fetch_using: "{{ vars.input.params.fetch_using }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Firewalls List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get Firewall Policy"
+    description: >-
+      Runs the Get Firewall Policy operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_policy_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_policy_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get Firewall Policy"
+        inputVariables:
+          - {name: firewall_policy_name, type: string, label: "Firewall Policy Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_firewall_policy
+        params:
+          firewall_policy_name: "{{ vars.input.params.firewall_policy_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Firewall Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Delete Firewall Policy"
+    description: >-
+      Runs the Delete Firewall Policy operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_policy_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_policy_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Delete Firewall Policy"
+        inputVariables:
+          - {name: firewall_policy_name, type: string, label: "Firewall Policy Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: delete_firewall_policy
+        params:
+          firewall_policy_name: "{{ vars.input.params.firewall_policy_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Firewall Policy result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Update Firewall Policy Tags"
+    description: >-
+      Runs the Update Firewall Policy Tags operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_policy_name, tags. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_policy_name, tags]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Update Firewall Policy Tags"
+        inputVariables:
+          - {name: firewall_policy_name, type: string, label: "Firewall Policy Name"}
+          - {name: tags, type: string, label: "Tags"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: update_firewall_policy_tags
+        params:
+          firewall_policy_name: "{{ vars.input.params.firewall_policy_name }}"
+          tags: "{{ vars.input.params.tags }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Firewall Policy Tags result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get Firewall Policies List"
+    description: >-
+      Runs the Get Firewall Policies List operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: fetch_using. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [fetch_using]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get Firewall Policies List"
+        inputVariables:
+          - {name: fetch_using, type: string, label: "Scope"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_firewall_policies
+        params:
+          fetch_using: "{{ vars.input.params.fetch_using }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Firewall Policies List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get Firewall Policy Rule Collection Group"
+    description: >-
+      Runs the Get Firewall Policy Rule Collection Group operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_policy_name, rule_collection_group_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_policy_name, rule_collection_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get Firewall Policy Rule Collection Group"
+        inputVariables:
+          - {name: firewall_policy_name, type: string, label: "Firewall Policy Name"}
+          - {name: rule_collection_group_name, type: string, label: "Rule Collection Group Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_firewall_policy_rule_collection
+        params:
+          firewall_policy_name: "{{ vars.input.params.firewall_policy_name }}"
+          rule_collection_group_name: "{{ vars.input.params.rule_collection_group_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Firewall Policy Rule Collection Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Delete Firewall Policy Rule Collection Group"
+    description: >-
+      Runs the Delete Firewall Policy Rule Collection Group operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_policy_name, rule_collection_group_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_policy_name, rule_collection_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Delete Firewall Policy Rule Collection Group"
+        inputVariables:
+          - {name: firewall_policy_name, type: string, label: "Firewall Policy Name"}
+          - {name: rule_collection_group_name, type: string, label: "Rule Collection Group Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: delete_firewall_policy_rule_collection
+        params:
+          firewall_policy_name: "{{ vars.input.params.firewall_policy_name }}"
+          rule_collection_group_name: "{{ vars.input.params.rule_collection_group_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Firewall Policy Rule Collection Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get Firewall Policy Rule Collection Groups List"
+    description: >-
+      Runs the Get Firewall Policy Rule Collection Groups List operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: firewall_policy_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [firewall_policy_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get Firewall Policy Rule Collection Groups List"
+        inputVariables:
+          - {name: firewall_policy_name, type: string, label: "Firewall Policy Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_firewall_policy_rule_collection_groups
+        params:
+          firewall_policy_name: "{{ vars.input.params.firewall_policy_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Firewall Policy Rule Collection Groups List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Delete Firewall IP Group"
+    description: >-
+      Runs the Delete Firewall IP Group operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: ip_group_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [ip_group_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Delete Firewall IP Group"
+        inputVariables:
+          - {name: ip_group_name, type: string, label: "IP Group Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: delete_ip_group
+        params:
+          ip_group_name: "{{ vars.input.params.ip_group_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Firewall IP Group result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get IP Groups List"
+    description: >-
+      Runs the Get IP Groups List operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: fetch_using. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [fetch_using]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get IP Groups List"
+        inputVariables:
+          - {name: fetch_using, type: string, label: "Scope"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_all_ip_group
+        params:
+          fetch_using: "{{ vars.input.params.fetch_using }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get IP Groups List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Get Service Tag"
+    description: >-
+      Runs the Get Service Tag operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: location. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [location]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Get Service Tag"
+        inputVariables:
+          - {name: location, type: string, label: "Location"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: get_service_tag
+        params:
+          location: "{{ vars.input.params.location }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Service Tag: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Firewall v2: Execute API Request"
+    description: >-
+      Runs the Execute API Request operation of the Azure Firewall v2 connector and returns a readable
+      summary. Inputs: method, endpoint, params, body, api_version. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [method, endpoint, params, body, api_version]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Firewall v2: Execute API Request"
+        inputVariables:
+          - {name: method, type: string, label: "Method"}
+          - {name: endpoint, type: string, label: "Endpoint"}
+          - {name: params, type: string, label: "Query Parameters"}
+          - {name: body, type: string, label: "Request Body"}
+          - {name: api_version, type: string, label: "API Version"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-firewall-v2
+        operation: execute_api_request
+        params:
+          method: "{{ vars.input.params.method }}"
+          endpoint: "{{ vars.input.params.endpoint }}"
+          params: "{{ vars.input.params.params }}"
+          body: "{{ vars.input.params.body }}"
+          api_version: "{{ vars.input.params.api_version }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
