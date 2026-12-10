@@ -125,7 +125,67 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "additionalProperties": {},
+          "applicationRuleCollections": [],
+          "firewallPolicy": {
+            "id": ""
+          },
+          "ipConfigurations": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "privateIPAddress": "",
+                "privateIPAllocationMethod": "",
+                "provisioningState": "",
+                "publicIPAddress": {
+                  "id": ""
+                },
+                "subnet": {
+                  "id": ""
+                }
+              },
+              "type": ""
+            }
+          ],
+          "managementIpConfiguration": {
+            "etag": "",
+            "id": "",
+            "name": "",
+            "properties": {
+              "privateIPAllocationMethod": "",
+              "provisioningState": "",
+              "publicIPAddress": {
+                "id": ""
+              },
+              "subnet": {
+                "id": ""
+              }
+            },
+            "type": ""
+          },
+          "natRuleCollections": [],
+          "networkRuleCollections": [],
+          "provisioningState": "",
+          "sku": {
+            "name": "",
+            "tier": ""
+          },
+          "threatIntelMode": ""
+        },
+        "tags": {
+          "example-tag": ""
+        },
+        "type": ""
+      }
     },
     {
       "operation": "delete_firewall",
@@ -145,7 +205,12 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "deleted": false,
+        "name": "",
+        "status_code": 0
+      }
     },
     {
       "operation": "update_firewall_tags",
@@ -178,7 +243,67 @@
             "tag1": "value1"
           }
         }
-      ]
+      ],
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "additionalProperties": {},
+          "applicationRuleCollections": [],
+          "firewallPolicy": {
+            "id": ""
+          },
+          "ipConfigurations": [
+            {
+              "etag": "",
+              "id": "",
+              "name": "",
+              "properties": {
+                "privateIPAddress": "",
+                "privateIPAllocationMethod": "",
+                "provisioningState": "",
+                "publicIPAddress": {
+                  "id": ""
+                },
+                "subnet": {
+                  "id": ""
+                }
+              },
+              "type": ""
+            }
+          ],
+          "managementIpConfiguration": {
+            "etag": "",
+            "id": "",
+            "name": "",
+            "properties": {
+              "privateIPAllocationMethod": "",
+              "provisioningState": "",
+              "publicIPAddress": {
+                "id": ""
+              },
+              "subnet": {
+                "id": ""
+              }
+            },
+            "type": ""
+          },
+          "natRuleCollections": [],
+          "networkRuleCollections": [],
+          "provisioningState": "",
+          "sku": {
+            "name": "",
+            "tier": ""
+          },
+          "threatIntelMode": ""
+        },
+        "tags": {
+          "example-tag": ""
+        },
+        "type": ""
+      }
     },
     {
       "operation": "list_learned_prefixes",
@@ -198,7 +323,12 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "value": [
+          ""
+        ]
+      }
     },
     {
       "operation": "get_firewalls_list",
@@ -223,7 +353,71 @@
           ],
           "value": "Resource Group"
         }
-      ]
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "etag": "",
+            "id": "",
+            "location": "",
+            "name": "",
+            "properties": {
+              "additionalProperties": {},
+              "applicationRuleCollections": [],
+              "firewallPolicy": {
+                "id": ""
+              },
+              "ipConfigurations": [
+                {
+                  "etag": "",
+                  "id": "",
+                  "name": "",
+                  "properties": {
+                    "privateIPAddress": "",
+                    "privateIPAllocationMethod": "",
+                    "provisioningState": "",
+                    "publicIPAddress": {
+                      "id": ""
+                    },
+                    "subnet": {
+                      "id": ""
+                    }
+                  },
+                  "type": ""
+                }
+              ],
+              "managementIpConfiguration": {
+                "etag": "",
+                "id": "",
+                "name": "",
+                "properties": {
+                  "privateIPAllocationMethod": "",
+                  "provisioningState": "",
+                  "publicIPAddress": {
+                    "id": ""
+                  },
+                  "subnet": {
+                    "id": ""
+                  }
+                },
+                "type": ""
+              },
+              "natRuleCollections": [],
+              "networkRuleCollections": [],
+              "provisioningState": "",
+              "sku": {
+                "name": "",
+                "tier": ""
+              },
+              "threatIntelMode": ""
+            },
+            "tags": {
+              "example-tag": ""
+            },
+            "type": ""
+          }
+        ]
+      }
     },
     {
       "operation": "get_firewall_policy",
@@ -243,7 +437,36 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "childPolicies": [],
+          "firewalls": [
+            {
+              "id": ""
+            }
+          ],
+          "provisioningState": "",
+          "ruleCollectionGroups": [
+            {
+              "id": ""
+            }
+          ],
+          "size": "",
+          "sku": {
+            "tier": ""
+          },
+          "threatIntelMode": ""
+        },
+        "tags": {
+          "example-tag": ""
+        },
+        "type": ""
+      }
     },
     {
       "operation": "delete_firewall_policy",
@@ -263,7 +486,12 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "deleted": false,
+        "name": "",
+        "status_code": 0
+      }
     },
     {
       "operation": "update_firewall_policy_tags",
@@ -296,7 +524,36 @@
             "tag1": "value1"
           }
         }
-      ]
+      ],
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "childPolicies": [],
+          "firewalls": [
+            {
+              "id": ""
+            }
+          ],
+          "provisioningState": "",
+          "ruleCollectionGroups": [
+            {
+              "id": ""
+            }
+          ],
+          "size": "",
+          "sku": {
+            "tier": ""
+          },
+          "threatIntelMode": ""
+        },
+        "tags": {
+          "example-tag": ""
+        },
+        "type": ""
+      }
     },
     {
       "operation": "get_firewall_policies",
@@ -321,7 +578,40 @@
           ],
           "value": "Resource Group"
         }
-      ]
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "etag": "",
+            "id": "",
+            "location": "",
+            "name": "",
+            "properties": {
+              "childPolicies": [],
+              "firewalls": [
+                {
+                  "id": ""
+                }
+              ],
+              "provisioningState": "",
+              "ruleCollectionGroups": [
+                {
+                  "id": ""
+                }
+              ],
+              "size": "",
+              "sku": {
+                "tier": ""
+              },
+              "threatIntelMode": ""
+            },
+            "tags": {
+              "example-tag": ""
+            },
+            "type": ""
+          }
+        ]
+      }
     },
     {
       "operation": "get_firewall_policy_rule_collection",
@@ -351,7 +641,51 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "priority": 0,
+          "provisioningState": "",
+          "ruleCollections": [
+            {
+              "action": {
+                "type": ""
+              },
+              "name": "",
+              "priority": 0,
+              "ruleCollectionType": "",
+              "rules": [
+                {
+                  "destinationAddresses": [
+                    ""
+                  ],
+                  "destinationFqdns": [],
+                  "destinationIpGroups": [],
+                  "destinationPorts": [
+                    ""
+                  ],
+                  "ipProtocols": [
+                    ""
+                  ],
+                  "ipv6Rule": false,
+                  "name": "",
+                  "ruleType": "",
+                  "sourceAddresses": [],
+                  "sourceIpGroups": [
+                    ""
+                  ]
+                }
+              ]
+            }
+          ],
+          "size": ""
+        },
+        "type": ""
+      }
     },
     {
       "operation": "delete_firewall_policy_rule_collection",
@@ -381,7 +715,12 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "deleted": false,
+        "name": "",
+        "status_code": 0
+      }
     },
     {
       "operation": "get_firewall_policy_rule_collection_groups",
@@ -401,7 +740,55 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "etag": "",
+            "id": "",
+            "location": "",
+            "name": "",
+            "properties": {
+              "priority": 0,
+              "provisioningState": "",
+              "ruleCollections": [
+                {
+                  "action": {
+                    "type": ""
+                  },
+                  "name": "",
+                  "priority": 0,
+                  "ruleCollectionType": "",
+                  "rules": [
+                    {
+                      "destinationAddresses": [
+                        ""
+                      ],
+                      "destinationFqdns": [],
+                      "destinationIpGroups": [],
+                      "destinationPorts": [
+                        ""
+                      ],
+                      "ipProtocols": [
+                        ""
+                      ],
+                      "ipv6Rule": false,
+                      "name": "",
+                      "ruleType": "",
+                      "sourceAddresses": [],
+                      "sourceIpGroups": [
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "size": ""
+            },
+            "type": ""
+          }
+        ]
+      }
     },
     {
       "operation": "get_ip_group",
@@ -421,7 +808,27 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "etag": "",
+        "id": "",
+        "location": "",
+        "name": "",
+        "properties": {
+          "firewallPolicies": [
+            {
+              "id": ""
+            }
+          ],
+          "firewalls": [],
+          "ipAddresses": [
+            ""
+          ],
+          "provisioningState": ""
+        },
+        "tags": {},
+        "type": ""
+      }
     },
     {
       "operation": "delete_ip_group",
@@ -441,7 +848,12 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "deleted": false,
+        "name": "",
+        "status_code": 0
+      }
     },
     {
       "operation": "get_all_ip_group",
@@ -466,7 +878,31 @@
           ],
           "value": "Resource Group"
         }
-      ]
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "etag": "",
+            "id": "",
+            "location": "",
+            "name": "",
+            "properties": {
+              "firewallPolicies": [
+                {
+                  "id": ""
+                }
+              ],
+              "firewalls": [],
+              "ipAddresses": [
+                ""
+              ],
+              "provisioningState": ""
+            },
+            "tags": {},
+            "type": ""
+          }
+        ]
+      }
     },
     {
       "operation": "get_service_tag",
@@ -486,7 +922,11 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "nextLink": "",
+        "value": []
+      }
     },
     {
       "operation": "block_ip",
@@ -517,7 +957,40 @@
           "visible": true,
           "Placeholder": "203.0.113.10, 203.0.113.0/24"
         }
-      ]
+      ],
+      "output_schema": {
+        "added": [
+          ""
+        ],
+        "already_present": [],
+        "changed": false,
+        "ip_addresses": [
+          ""
+        ],
+        "ip_group": {
+          "etag": "",
+          "id": "",
+          "location": "",
+          "name": "",
+          "properties": {
+            "firewallPolicies": [
+              {
+                "id": ""
+              }
+            ],
+            "firewalls": [],
+            "ipAddresses": [
+              ""
+            ],
+            "provisioningState": ""
+          },
+          "tags": {},
+          "type": ""
+        },
+        "ip_group_name": "",
+        "not_present": [],
+        "removed": []
+      }
     },
     {
       "operation": "unblock_ip",
@@ -548,7 +1021,40 @@
           "visible": true,
           "Placeholder": "203.0.113.10, 203.0.113.0/24"
         }
-      ]
+      ],
+      "output_schema": {
+        "added": [],
+        "already_present": [],
+        "changed": false,
+        "ip_addresses": [
+          ""
+        ],
+        "ip_group": {
+          "etag": "",
+          "id": "",
+          "location": "",
+          "name": "",
+          "properties": {
+            "firewallPolicies": [
+              {
+                "id": ""
+              }
+            ],
+            "firewalls": [],
+            "ipAddresses": [
+              ""
+            ],
+            "provisioningState": ""
+          },
+          "tags": {},
+          "type": ""
+        },
+        "ip_group_name": "",
+        "not_present": [],
+        "removed": [
+          ""
+        ]
+      }
     },
     {
       "operation": "execute_api_request",
@@ -616,7 +1122,30 @@
           "editable": true,
           "visible": true
         }
-      ]
+      ],
+      "output_schema": {
+        "body": {
+          "etag": "",
+          "id": "",
+          "location": "",
+          "name": "",
+          "properties": {
+            "firewallPolicies": [
+              {
+                "id": ""
+              }
+            ],
+            "firewalls": [],
+            "ipAddresses": [
+              ""
+            ],
+            "provisioningState": ""
+          },
+          "tags": {},
+          "type": ""
+        },
+        "status_code": 0
+      }
     }
   ]
 }
