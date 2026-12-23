@@ -1,0 +1,43 @@
+{
+  "name": "delete_firewall ok-absent step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/azureFirewalls/fw-does-not-exist-example",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "x-ms-request-id": "9b9bfc43-d496-5fcb-9b80-4008201b8ff7"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_firewall",
+      "case": "ok-absent",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "delete_firewall--ok-absent",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

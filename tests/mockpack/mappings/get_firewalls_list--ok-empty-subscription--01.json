@@ -1,0 +1,47 @@
+{
+  "name": "get_firewalls_list ok-empty-subscription step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/providers/Microsoft.Network/azureFirewalls",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "9f6bfed4-317d-5d72-ac14-e547564c5b7e"
+    },
+    "jsonBody": {
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_firewalls_list",
+      "case": "ok-empty-subscription",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_firewalls_list--ok-empty-subscription",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

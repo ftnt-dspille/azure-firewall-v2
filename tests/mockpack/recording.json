@@ -1,0 +1,479 @@
+{
+  "_about": "Recording plan for mockpack record. $env:NAME values come from a local env file at run time and are never stored.",
+  "data_class": "tenant",
+  "connector_config": {
+    "resource": "https://management.azure.com",
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "subscription_id": "$env:MC_SUB_ID",
+    "resource_group_name": "rg-example",
+    "api_version": "2024-05-01",
+    "verify_ssl": true
+  },
+  "source": {
+    "vendor": "Azure Resource Manager (Microsoft.Network)",
+    "api_version": "2024-05-01",
+    "docs": "https://learn.microsoft.com/rest/api/virtualnetwork/"
+  },
+  "cases": [
+    {
+      "operation": "execute_api_request",
+      "case": "ok-put-policy",
+      "kind": "success",
+      "variant": "put-policy",
+      "params": {
+        "method": "PUT",
+        "endpoint": "$env:MC_FW_POL_PATH",
+        "body": {
+          "location": "eastus",
+          "properties": {
+            "sku": {
+              "tier": "Basic"
+            }
+          }
+        }
+      },
+      "note": "Needs Microsoft.Network/firewallPolicies/write (Network Contributor). Throwaway Basic policy, deleted below.",
+      "writes": true,
+      "throwaway_ids": [
+        "fwp-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-put-ip-group",
+      "kind": "success",
+      "variant": "put-ip-group",
+      "params": {
+        "method": "PUT",
+        "endpoint": "$env:MC_FW_IPG_PATH",
+        "body": {
+          "location": "eastus",
+          "properties": {
+            "ipAddresses": [
+              "198.51.100.0/24"
+            ]
+          }
+        }
+      },
+      "note": "Needs Microsoft.Network/ipGroups/write. Throwaway IP group, deleted below.",
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-put-rule-collection-group",
+      "kind": "success",
+      "variant": "put-rule-collection-group",
+      "params": {
+        "method": "PUT",
+        "endpoint": "$env:MC_FW_RCG_PATH",
+        "body": {
+          "properties": {
+            "priority": 1000,
+            "ruleCollections": [
+              {
+                "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+                "name": "rc-example",
+                "priority": 1000,
+                "action": {
+                  "type": "Deny"
+                },
+                "rules": [
+                  {
+                    "ruleType": "NetworkRule",
+                    "name": "block-example-range",
+                    "ipProtocols": [
+                      "TCP"
+                    ],
+                    "sourceAddresses": [
+                      "203.0.113.0/24"
+                    ],
+                    "destinationAddresses": [
+                      "*"
+                    ],
+                    "destinationPorts": [
+                      "445"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "fwp-mockpack-tw",
+        "rcg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "get_ip_group",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "ip_group_name": "ipg-mockpack-tw"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_ip_group",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "ip_group_name": "ipg-does-not-exist-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_all_ip_group",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "fetch_using": "Resource Group"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_all_ip_group",
+      "case": "ok-subscription",
+      "kind": "success",
+      "variant": "subscription",
+      "params": {
+        "fetch_using": "Subscription"
+      },
+      "writes": false
+    },
+    {
+      "operation": "block_ip",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "ip_group_name": "ipg-mockpack-tw",
+        "ips": "203.0.113.10, 203.0.113.0/28"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "block_ip",
+      "case": "ok-already-present",
+      "kind": "success",
+      "variant": "already-present",
+      "params": {
+        "ip_group_name": "ipg-mockpack-tw",
+        "ips": "203.0.113.10"
+      },
+      "note": "The address is already in the group: no write is sent.",
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "block_ip",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "ip_group_name": "ipg-does-not-exist-example",
+        "ips": "203.0.113.10"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-does-not-exist-example"
+      ]
+    },
+    {
+      "operation": "unblock_ip",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "ip_group_name": "ipg-mockpack-tw",
+        "ips": "203.0.113.10"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "unblock_ip",
+      "case": "ok-not-present",
+      "kind": "success",
+      "variant": "not-present",
+      "params": {
+        "ip_group_name": "ipg-mockpack-tw",
+        "ips": "203.0.113.99"
+      },
+      "note": "The address is not in the group: no write is sent.",
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "get_firewall_policy",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_firewall_policy",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "firewall_policy_name": "fwp-does-not-exist-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "update_firewall_policy_tags",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw",
+        "tags": {
+          "owner": "mockpack"
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "fwp-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "get_firewall_policies",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "fetch_using": "Resource Group"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_firewall_policies",
+      "case": "ok-subscription",
+      "kind": "success",
+      "variant": "subscription",
+      "params": {
+        "fetch_using": "Subscription"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_firewall_policy_rule_collection_groups",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_firewall_policy_rule_collection",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw",
+        "rule_collection_group_name": "rcg-mockpack-tw"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_firewall_policy_rule_collection",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw",
+        "rule_collection_group_name": "rcg-does-not-exist-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "delete_firewall_policy_rule_collection",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw",
+        "rule_collection_group_name": "rcg-mockpack-tw"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "fwp-mockpack-tw",
+        "rcg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "delete_firewall_policy",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "firewall_policy_name": "fwp-mockpack-tw"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "fwp-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "delete_ip_group",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "ip_group_name": "ipg-mockpack-tw"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "ipg-mockpack-tw"
+      ]
+    },
+    {
+      "operation": "get_firewalls_list",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "fetch_using": "Resource Group"
+      },
+      "note": "The test subscription has no Azure Firewall.",
+      "writes": false
+    },
+    {
+      "operation": "get_firewalls_list",
+      "case": "ok-empty-subscription",
+      "kind": "success",
+      "variant": "empty-subscription",
+      "params": {
+        "fetch_using": "Subscription"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_firewalls_list",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {
+        "fetch_using": "Resource Group"
+      },
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "get_firewall",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "firewall_name": "fw-does-not-exist-example"
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_learned_prefixes",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "firewall_name": "fw-does-not-exist-example"
+      },
+      "note": "listLearnedPrefixes is a POST that only reads.",
+      "writes": true,
+      "throwaway_ids": [
+        "fw-does-not-exist-example"
+      ]
+    },
+    {
+      "operation": "update_firewall_tags",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "firewall_name": "fw-does-not-exist-example",
+        "tags": {
+          "owner": "mockpack"
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "fw-does-not-exist-example"
+      ]
+    },
+    {
+      "operation": "delete_firewall",
+      "case": "ok-absent",
+      "kind": "success",
+      "variant": "absent",
+      "params": {
+        "firewall_name": "fw-does-not-exist-example"
+      },
+      "note": "ARM answers success for deleting a firewall that does not exist.",
+      "writes": true,
+      "throwaway_ids": [
+        "fw-does-not-exist-example"
+      ]
+    },
+    {
+      "operation": "get_service_tag",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "location": "eastus"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "method": "GET",
+        "endpoint": "$env:MC_FW_OTHER_RG",
+        "api_version": "2021-04-01"
+      },
+      "note": "A resource group where the app holds no role: ARM answers 403 AuthorizationFailed.",
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "endpoint": "$env:MC_FW_LIST_PATH"
+      },
+      "writes": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "get_ip_group ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-mockpack-tw",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "\"478247a1-b198-5358-a318-79c8b3b3b0ec\"",
+      "x-ms-request-id": "451c3e60-6b64-5355-ac2a-bd8c70f7ffce"
+    },
+    "jsonBody": {
+      "properties": {
+        "firewalls": [],
+        "firewallPolicies": [],
+        "ipAddresses": [
+          "198.51.100.62/24"
+        ],
+        "provisioningState": "Succeeded"
+      },
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-mockpack-tw",
+      "name": "ipg-mockpack-tw",
+      "type": "Microsoft.Network/IpGroups",
+      "etag": "478247a1-b198-5358-a318-79c8b3b3b0ec",
+      "location": "eastus"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_ip_group",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_ip_group--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

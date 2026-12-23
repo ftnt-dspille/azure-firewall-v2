@@ -5,7 +5,7 @@
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": false,
-  "version": "3.0.2",
+  "version": "3.0.3",
   "category": "Firewall and Network Protection",
   "icon_small_name": "small.png",
   "icon_large_name": "large.png",
@@ -92,6 +92,28 @@
         "required": false,
         "editable": true,
         "visible": true
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Azure Resource Manager URL that calls are sent to, for example https://management.azure.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Azure Resource Manager URL that calls are sent to, for example https://management.azure.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "title": "Verify SSL",

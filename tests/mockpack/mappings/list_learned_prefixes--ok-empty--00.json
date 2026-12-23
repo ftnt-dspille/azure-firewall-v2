@@ -1,0 +1,34 @@
+{
+  "name": "list_learned_prefixes ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/azureFirewalls/fw-example/learnedIPPrefixes",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": {
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_learned_prefixes",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "derived",
+      "auth": true,
+      "note": "Derived from the Azure Firewall REST reference: the test subscription has no Azure Firewall (one costs money per hour), so no real firewall response was recorded.",
+      "host": "arm"
+    }
+  }
+}

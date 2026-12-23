@@ -1,0 +1,92 @@
+{
+  "name": "get_firewall_policy_rule_collection_groups ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw/ruleCollectionGroups",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "46d14452-e479-539d-aff2-4a41a560fa7b"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "properties": {
+            "size": "0.001591682 MB",
+            "priority": 1000,
+            "ruleCollections": [
+              {
+                "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+                "action": {
+                  "type": "Deny"
+                },
+                "rules": [
+                  {
+                    "ruleType": "NetworkRule",
+                    "ipv6Rule": false,
+                    "name": "block-example-range",
+                    "ipProtocols": [
+                      "TCP"
+                    ],
+                    "sourceAddresses": [
+                      "198.51.100.208/24"
+                    ],
+                    "sourceIpGroups": [],
+                    "destinationAddresses": [
+                      "*"
+                    ],
+                    "destinationIpGroups": [],
+                    "destinationFqdns": [],
+                    "destinationPorts": [
+                      "445"
+                    ]
+                  }
+                ],
+                "name": "rc-example",
+                "priority": 1000
+              }
+            ],
+            "provisioningState": "Succeeded"
+          },
+          "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw/ruleCollectionGroups/rcg-mockpack-tw",
+          "name": "rcg-mockpack-tw",
+          "type": "Microsoft.Network/FirewallPolicies/RuleCollectionGroups",
+          "etag": "3fb5aa16-8419-521e-b4f0-8b8e2668c898",
+          "location": "eastus"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_firewall_policy_rule_collection_groups",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_firewall_policy_rule_collection_groups--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

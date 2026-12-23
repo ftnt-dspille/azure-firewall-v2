@@ -1,0 +1,89 @@
+{
+  "name": "execute_api_request ok-put-rule-collection-group step 1",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw/ruleCollectionGroups/rcg-mockpack-tw",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": "10",
+      "x-ms-request-id": "f43d60b0-c16a-5022-92e5-30de9d33b3bb, f43d60b0-c16a-5022-92e5-30de9d33b3bb"
+    },
+    "jsonBody": {
+      "properties": {
+        "size": "0.001591682 MB",
+        "priority": 1000,
+        "ruleCollections": [
+          {
+            "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+            "action": {
+              "type": "Deny"
+            },
+            "rules": [
+              {
+                "ruleType": "NetworkRule",
+                "ipv6Rule": false,
+                "name": "block-example-range",
+                "ipProtocols": [
+                  "TCP"
+                ],
+                "sourceAddresses": [
+                  "198.51.100.208/24"
+                ],
+                "sourceIpGroups": [],
+                "destinationAddresses": [
+                  "*"
+                ],
+                "destinationIpGroups": [],
+                "destinationFqdns": [],
+                "destinationPorts": [
+                  "445"
+                ]
+              }
+            ],
+            "name": "rc-example",
+            "priority": 1000
+          }
+        ],
+        "provisioningState": "Updating"
+      },
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw/ruleCollectionGroups/rcg-mockpack-tw",
+      "name": "rcg-mockpack-tw",
+      "type": "Microsoft.Network/FirewallPolicies/RuleCollectionGroups",
+      "etag": "a0869751-d74e-5279-91ad-7e4aedc8ee93",
+      "location": "eastus"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-put-rule-collection-group",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"priority\": 1000, \"ruleCollections\": [{\"ruleCollectionType\": \"FirewallPolicyFilterRuleCollection\", \"name\": \"rc-example\", \"priority\": 1000, \"action\": {\"type\": \"Deny\"}, \"rules\": [{\"ruleType\": \"NetworkRule\", \"name\": \"block-example-range\", \"ipProtocols\": [\"TCP\"], \"sourceAddresses\": [\"198.51.100.208/24\"], \"destinationAddresses\": [\"*\"], \"destinationPorts\": [\"445\"]}]}]}}"
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "execute_api_request--ok-put-rule-collection-group",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

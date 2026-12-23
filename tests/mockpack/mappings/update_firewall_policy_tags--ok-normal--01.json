@@ -1,0 +1,67 @@
+{
+  "name": "update_firewall_policy_tags ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "etag": "\"6f107384-4ec2-555c-9e65-b7f2197f4a4c\"",
+      "x-ms-request-id": "088c0265-89c0-5a22-b400-00befc4eb485"
+    },
+    "jsonBody": {
+      "properties": {
+        "size": "0.00124836 MB",
+        "sku": {
+          "tier": "Basic"
+        },
+        "childPolicies": [],
+        "ruleCollectionGroups": [
+          {
+            "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw/ruleCollectionGroups/rcg-mockpack-tw"
+          }
+        ],
+        "firewalls": [],
+        "threatIntelMode": "Alert",
+        "provisioningState": "Succeeded"
+      },
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/firewallPolicies/fwp-mockpack-tw",
+      "name": "fwp-mockpack-tw",
+      "type": "Microsoft.Network/FirewallPolicies",
+      "etag": "6f107384-4ec2-555c-9e65-b7f2197f4a4c",
+      "location": "eastus"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_firewall_policy_tags",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "update_firewall_policy_tags--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

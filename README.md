@@ -93,6 +93,8 @@ Connector configuration (FortiSOAR > Connectors > Azure Firewall v2):
 | Resource Group Name | `<resource-group>` |
 | API Version | `2024-05-01` |
 | Entra ID Authority Host | empty (public Azure) |
+| API Base URL (override) | empty; leave empty for the real service, set to a mock server for demos and tests |
+| Authority Base URL (override) | empty; same rule |
 | Verify SSL | on |
 
 ## Tests

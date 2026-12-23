@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Firewall v2 - 3.0.2",
+      "name": "Sample - Azure Firewall v2 - 3.0.3",
       "description": "Use-case playbooks for the \"Azure Firewall v2\" connector: block an attacker IP at the firewall (and verify it), roll the block back, and inspect a firewall. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
@@ -131,7 +131,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"ip_group_name\": \"ipg-example\",\n    \"changed\": true,\n    \"added\": [\n      \"203.0.113.210\"\n    ],\n    \"already_present\": [],\n    \"removed\": [],\n    \"not_present\": [],\n    \"ip_addresses\": [\n      \"203.0.113.200\",\n      \"203.0.113.210\"\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"block_ip\"\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Block IP",
                 "step_variables": [],
@@ -232,7 +232,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/example/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-example\",\n    \"name\": \"ipg-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"ipAddresses\": [\n        \"203.0.113.200\",\n        \"203.0.113.210\"\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_ip_group\"\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall IP Group",
                 "step_variables": [],
@@ -532,7 +532,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"ip_group_name\": \"ipg-example\",\n    \"changed\": true,\n    \"added\": [],\n    \"already_present\": [],\n    \"removed\": [\n      \"203.0.113.210\"\n    ],\n    \"not_present\": [],\n    \"ip_addresses\": [\n      \"203.0.113.200\"\n    ]\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"unblock_ip\"\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Unblock IP",
                 "step_variables": [],
@@ -633,7 +633,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"name\": \"ipg-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"ipAddresses\": [\n        \"203.0.113.200\"\n      ]\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_ip_group\"\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall IP Group",
                 "step_variables": [],
@@ -922,7 +922,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"name\": \"afw-example\",\n    \"location\": \"eastus\",\n    \"properties\": {\n      \"provisioningState\": \"Succeeded\"\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_firewall\"\n}",
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall",
                 "step_variables": [],
@@ -1164,7 +1164,7 @@
                 "params": {
                   "firewall_name": "{{ vars.input.params.firewall_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Delete Firewall",
                 "step_variables": [],
@@ -1348,7 +1348,7 @@
                   "firewall_name": "{{ vars.input.params.firewall_name }}",
                   "tags": "{{ vars.input.params.tags }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Update Firewall Tags",
                 "step_variables": [],
@@ -1522,7 +1522,7 @@
                 "params": {
                   "firewall_name": "{{ vars.input.params.firewall_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "List Learned Prefixes",
                 "step_variables": [],
@@ -1696,7 +1696,7 @@
                 "params": {
                   "fetch_using": "{{ vars.input.params.fetch_using }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewalls List",
                 "step_variables": [],
@@ -1870,7 +1870,7 @@
                 "params": {
                   "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall Policy",
                 "step_variables": [],
@@ -2044,7 +2044,7 @@
                 "params": {
                   "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Delete Firewall Policy",
                 "step_variables": [],
@@ -2228,7 +2228,7 @@
                   "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}",
                   "tags": "{{ vars.input.params.tags }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Update Firewall Policy Tags",
                 "step_variables": [],
@@ -2402,7 +2402,7 @@
                 "params": {
                   "fetch_using": "{{ vars.input.params.fetch_using }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall Policies List",
                 "step_variables": [],
@@ -2586,7 +2586,7 @@
                   "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}",
                   "rule_collection_group_name": "{{ vars.input.params.rule_collection_group_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall Policy Rule Collection Group",
                 "step_variables": [],
@@ -2770,7 +2770,7 @@
                   "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}",
                   "rule_collection_group_name": "{{ vars.input.params.rule_collection_group_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Delete Firewall Policy Rule Collection Group",
                 "step_variables": [],
@@ -2944,7 +2944,7 @@
                 "params": {
                   "firewall_policy_name": "{{ vars.input.params.firewall_policy_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Firewall Policy Rule Collection Groups List",
                 "step_variables": [],
@@ -3118,7 +3118,7 @@
                 "params": {
                   "ip_group_name": "{{ vars.input.params.ip_group_name }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Delete Firewall IP Group",
                 "step_variables": [],
@@ -3292,7 +3292,7 @@
                 "params": {
                   "fetch_using": "{{ vars.input.params.fetch_using }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get IP Groups List",
                 "step_variables": [],
@@ -3466,7 +3466,7 @@
                 "params": {
                   "location": "{{ vars.input.params.location }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Get Service Tag",
                 "step_variables": [],
@@ -3680,7 +3680,7 @@
                   "body": "{{ vars.input.params.body }}",
                   "api_version": "{{ vars.input.params.api_version }}"
                 },
-                "version": "3.0.2",
+                "version": "3.0.3",
                 "name": "Azure Firewall v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],

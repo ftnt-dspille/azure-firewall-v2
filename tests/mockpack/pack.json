@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "name": "azure-firewall-v2",
+  "version": "3.0.2",
+  "vendor": "Azure Resource Manager (Network)",
+  "product": "Azure Firewall policies and IP groups",
+  "connector": "manage-azure-firewall-policies-and-ip-groups",
+  "operations": [
+    "get_firewall",
+    "delete_firewall",
+    "update_firewall_tags",
+    "list_learned_prefixes",
+    "get_firewalls_list",
+    "get_firewall_policy",
+    "delete_firewall_policy",
+    "update_firewall_policy_tags",
+    "get_firewall_policies",
+    "get_firewall_policy_rule_collection",
+    "delete_firewall_policy_rule_collection",
+    "get_firewall_policy_rule_collection_groups",
+    "get_ip_group",
+    "delete_ip_group",
+    "get_all_ip_group",
+    "get_service_tag",
+    "block_ip",
+    "unblock_ip",
+    "execute_api_request"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "sources": [
+    {
+      "vendor": "Azure Resource Manager (Network)",
+      "api_version": "2024-05-01"
+    }
+  ],
+  "api_version": "2024-05-01",
+  "hosts": {
+    "login": "https://login.microsoftonline.com",
+    "arm": "https://management.azure.com"
+  },
+  "match": {
+    "query": "relaxed"
+  }
+}

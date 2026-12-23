@@ -1,0 +1,63 @@
+{
+  "name": "block_ip ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-mockpack-tw",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2024-05-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "retry-after": "10",
+      "x-ms-request-id": "a83be31a-c61a-5bbc-8faf-47241be90bc8, a83be31a-c61a-5bbc-8faf-47241be90bc8"
+    },
+    "jsonBody": {
+      "properties": {
+        "firewalls": [],
+        "firewallPolicies": [],
+        "ipAddresses": [
+          "198.51.100.62/24",
+          "198.51.100.129",
+          "198.51.100.208/28"
+        ],
+        "provisioningState": "Updating"
+      },
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.Network/ipGroups/ipg-mockpack-tw",
+      "name": "ipg-mockpack-tw",
+      "type": "Microsoft.Network/IpGroups",
+      "etag": "33b0ff0b-3e71-5375-b6ac-e70f1fd56fa2",
+      "location": "eastus",
+      "tags": {}
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "block_ip",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2024-05-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"location\": \"eastus\", \"tags\": {}, \"properties\": {\"ipAddresses\": [\"198.51.100.62/24\", \"198.51.100.129\", \"198.51.100.208/28\"]}}"
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "block_ip--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

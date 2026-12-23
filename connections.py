@@ -11,6 +11,7 @@ import hashlib
 import json
 import time
 from typing import Any, Optional
+from urllib.parse import urlsplit
 
 import requests
 
@@ -36,6 +37,24 @@ def as_bool(value: Any) -> bool:
     if value is None:
         return True
     return str(value).strip().lower() not in ('false', '0', 'no', 'off', '')
+
+
+def override_base(value, default: str, label: str) -> str:
+    """The base URL of an optional override field. Empty means the real service (``default``); anything else
+    must be an http(s) URL with no credentials, query or fragment, so a mock server or proxy can stand in."""
+    value = str(value or '').strip()
+    if not value:
+        return default
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('%s must be an http or https URL without credentials, query or fragment: %r'
+                             % (label, value))
+    return value.rstrip('/')
 
 
 def normalize_host(value: Optional[str], default: str) -> str:
@@ -77,6 +96,11 @@ class FirewallClient:
         self.resource_group_name = str(config['resource_group_name']).strip()
         self.resource = normalize_host(config.get('resource'), DEFAULT_RESOURCE)
         self.authority = normalize_host(config.get('authority_host'), DEFAULT_AUTHORITY)
+        # The token scope names the real ARM audience; the override only moves where calls are sent.
+        self.scope_resource = self.resource
+        # Optional overrides (empty = the real Azure hosts) so a mock server can stand in for demos and tests.
+        self.resource = override_base(config.get('api_base_url'), self.resource, 'API base URL (override)')
+        self.authority = override_base(config.get('auth_base_url'), self.authority, 'Authority base URL (override)')
         self.api_version = (config.get('api_version') or DEFAULT_API_VERSION).strip()
         self.verify_ssl = as_bool(config.get('verify_ssl'))
         self.timeout = int(config.get('timeout') or 60)
@@ -101,7 +125,7 @@ class FirewallClient:
             return cached[0]
         url = '{0}/{1}/oauth2/v2.0/token'.format(self.authority, self.tenant_id)
         data = {'grant_type': 'client_credentials', 'client_id': self.client_id,
-                'client_secret': self.client_secret, 'scope': self.resource + '/.default'}
+                'client_secret': self.client_secret, 'scope': self.scope_resource + '/.default'}
         try:
             response = self.session.post(url, data=data, verify=self.verify_ssl, timeout=self.timeout)
         except requests.exceptions.RequestException as error:

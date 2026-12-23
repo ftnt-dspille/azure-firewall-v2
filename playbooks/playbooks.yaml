@@ -18,7 +18,7 @@
 # Live runs need the connector configured with an Entra ID app registration that holds Key Vault
 # Network Contributor scope on the resource group (see README.md, "Setting up a test environment").
 
-collection: Sample - Azure Firewall v2 - 3.0.2
+collection: Sample - Azure Firewall v2 - 3.0.3
 description: >-
   Use-case playbooks for the "Azure Firewall v2" connector: block an attacker IP at the firewall
   (and verify it), roll the block back, and inspect a firewall. Clone these into your own collection
